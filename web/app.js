@@ -3,7 +3,6 @@ const vehicles = [
     name: "Honda Civic",
     category: "sedan",
     image: "images/Honda%20Civic.jpg",
-    year: "2024-2026",
     seats: "4 seats",
     local: "Premium quote",
     outstation: "Route quote"
@@ -12,7 +11,6 @@ const vehicles = [
     name: "Toyota Yaris ATIV X",
     category: "sedan",
     image: "images/Toyota%20Yaris.jpg",
-    year: "2024-2026",
     seats: "4 seats",
     local: "Economy quote",
     outstation: "Route quote"
@@ -21,7 +19,6 @@ const vehicles = [
     name: "Toyota Corolla X Grande",
     category: "sedan",
     image: "images/Corolla-X.jpg",
-    year: "2024-2026",
     seats: "4 seats",
     local: "Premium quote",
     outstation: "Route quote"
@@ -30,7 +27,6 @@ const vehicles = [
     name: "Honda City",
     category: "sedan",
     image: "images/honda-cityview-631486.webp",
-    year: "2025-2026",
     seats: "4 seats",
     local: "Economy quote",
     outstation: "Route quote"
@@ -39,7 +35,6 @@ const vehicles = [
     name: "Toyota Revo Rocco",
     category: "suv",
     image: "images/revos.jpg",
-    year: "2025-2026",
     seats: "4 seats",
     local: "4x4 quote",
     outstation: "Tour quote"
@@ -48,7 +43,6 @@ const vehicles = [
     name: "Honda BR-V",
     category: "suv",
     image: "images/brvs.jpg",
-    year: "2024-2026",
     seats: "6-7 seats",
     local: "Family quote",
     outstation: "Route quote"
@@ -57,7 +51,6 @@ const vehicles = [
     name: "Toyota Fortuner Legender",
     category: "suv",
     image: "images/fortuner-legender-jpg.jpg",
-    year: "2025-2026",
     seats: "6-7 seats",
     local: "SUV quote",
     outstation: "Tour quote"
@@ -66,7 +59,6 @@ const vehicles = [
     name: "Toyota Land Cruiser 300",
     category: "suv",
     image: "images/LC-300.jpg",
-    year: "2024-2026",
     seats: "6 seats",
     local: "Executive quote",
     outstation: "Protocol quote"
@@ -75,7 +67,6 @@ const vehicles = [
     name: "Toyota Land Cruiser Prado",
     category: "luxury",
     image: "images/Toyota%20Prado%202019%20model.jpg",
-    year: "2024-2026",
     seats: "6-7 seats",
     local: "Executive quote",
     outstation: "Tour quote"
@@ -84,7 +75,6 @@ const vehicles = [
     name: "Mercedes S-Class",
     category: "luxury",
     image: "images/Mercedes%20s%20classwebp.webp",
-    year: "2024-2026",
     seats: "4 seats",
     local: "VIP quote",
     outstation: "Protocol quote"
@@ -93,7 +83,6 @@ const vehicles = [
     name: "BMW 7 Series",
     category: "luxury",
     image: "images/bmw%207series.jpg",
-    year: "2024-2026",
     seats: "4 seats",
     local: "VIP quote",
     outstation: "Protocol quote"
@@ -102,7 +91,6 @@ const vehicles = [
     name: "Audi A6",
     category: "luxury",
     image: "images/audi%20a6%20a.jpg",
-    year: "2024-2026",
     seats: "4 seats",
     local: "Executive quote",
     outstation: "Protocol quote"
@@ -111,7 +99,6 @@ const vehicles = [
     name: "Mercedes G-Wagon",
     category: "luxury",
     image: "images/G-Wagon.jpg",
-    year: "2024-2026",
     seats: "4 seats",
     local: "VIP quote",
     outstation: "Protocol quote"
@@ -120,7 +107,6 @@ const vehicles = [
     name: "Toyota Hiace Deluxe",
     category: "van",
     image: "images/grandcabin.jpg",
-    year: "2024-2026",
     seats: "10-14 seats",
     local: "Group quote",
     outstation: "Tour quote"
@@ -129,7 +115,6 @@ const vehicles = [
     name: "Toyota Coaster / Grand Cabin",
     category: "van",
     image: "images/Toyota%20Coaster.jpg",
-    year: "2024-2026",
     seats: "20+ seats",
     local: "Group quote",
     outstation: "Tour quote"
@@ -174,7 +159,6 @@ function renderVehicles(category = "all") {
           <span class="vehicle-tag">${formatCategory(vehicle.category)}</span>
         </div>
         <ul class="vehicle-meta">
-          <li><span>Model year</span><strong>${vehicle.year}</strong></li>
           <li><span>Capacity</span><strong>${vehicle.seats}</strong></li>
           <li><span>Local use</span><strong>${vehicle.local}</strong></li>
           <li><span>Tour / route</span><strong>${vehicle.outstation}</strong></li>

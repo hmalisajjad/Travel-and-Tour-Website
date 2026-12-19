@@ -592,6 +592,10 @@ textarea {
   background: var(--soft);
 }
 
+.vehicle-meta li:first-child {
+  grid-column: 1 / -1;
+}
+
 .vehicle-meta span {
   display: block;
   color: var(--muted);
