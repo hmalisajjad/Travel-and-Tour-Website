@@ -1211,10 +1211,10 @@ body:has(dialog[open]) { overflow: hidden; }
   .floating-action { width: 44px; height: 44px; border-width: 1px; box-shadow: none; }
   .floating-action svg { width: 24px; height: 24px; }
 }
-@media (min-width: 761px) and (max-width: 900px) {
+@media (min-width: 761px) and (max-width: 960px) {
   .site-header { gap: 8px; }
   .site-nav { gap: 0; }
-  .site-nav a { padding-inline: 8px; font-size: .86rem; }
+  .site-nav a { padding-inline: 6px; font-size: .84rem; }
 }
 @media (max-width: 760px) {
   .site-header { padding-right: 14px; }
@@ -1223,4 +1223,86 @@ body:has(dialog[open]) { overflow: hidden; }
 @media (max-width: 375px) {
   .tour-shortcut { font-size: .82rem; }
   #tour-quote .btn { font-size: .92rem; padding-inline: 6px; }
+}
+
+/* Customer feedback */
+#reviews { color: white; background: var(--navy); }
+#reviews .section { padding-block: 124px 64px; }
+.reviews-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.reviews-heading .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: .12em;
+}
+.reviews-heading .eyebrow::before {
+  content: "";
+  background: currentColor;
+  width: 32px;
+  height: 3px;
+}
+.reviews-heading h2 {
+  font-size: clamp(2rem,4vw,3rem);
+  letter-spacing: -.035em;
+}
+.reviews-heading .btn { gap: 10px; }
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px clamp(24px, 5vw, 72px);
+  margin-top: 40px;
+}
+.reviews-grid figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: flex-start;
+}
+.reviews-grid blockquote {
+  margin: 0 0 auto;
+  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+  line-height: 1.5;
+}
+.reviews-grid blockquote::before {
+  content: "“";
+  display: block;
+  font: bold 4.8rem/1 Georgia, serif;
+  color: var(--brand);
+  height: 40px;
+}
+.review-person {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #c1d3dd;
+  font-size: .88rem;
+}
+.review-person strong { display: block; font-size: 1.05rem; color: white; }
+.review-person time { white-space: nowrap; }
+.review-person > span {
+  display: grid;
+  place-items: center;
+  flex: 0 0 46px;
+  height: 46px;
+  border-radius: 50%;
+  font-weight: 800;
+  color: #d3f8f2;
+  background: var(--teal);
+}
+.recommendation {
+  border-top: 1px solid #ffffff38;
+  padding-top: 24px;
+}
+@media (max-width: 760px) {
+  #reviews .section { padding-block: 104px 40px; }
+  .reviews-grid { grid-template-columns: 1fr; margin-top: 28px; }
+  .reviews-grid figure { gap: 16px; }
+  .site-nav.is-open { max-height: calc(100dvh - 100px); overflow-y: auto; }
 }
