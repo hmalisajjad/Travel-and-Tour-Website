@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Usman Tour and Travels offers chauffeur-driven car rental, airport transfers, tour planning, and corporate transport across Islamabad, Rawalpindi, Lahore, and Pakistan.">
+    <meta name="description" content="Usman Tour and Travels offers chauffeur-driven rentals and private tours from Islamabad to Shogran, Naran, Skardu, Shigar and Neelum Valley. Request a custom quote.">
     <meta name="theme-color" content="#102a3a">
     <meta property="og:title" content="Usman Tour and Travels | Car Rental & Tour Planning">
     <meta property="og:description" content="Book chauffeur-driven rentals, airport transfers, corporate rides, and family tours across Pakistan.">
@@ -17,7 +17,7 @@
     <link rel="apple-touch-icon" href="images/logo-usman-tour-travel-192.png">
     <link rel="preload" as="image" href="images/logo-usman-tour-travel-192.png">
     <link rel="preload" as="image" href="images/Corolla-X.jpg">
-    <link rel="stylesheet" href="styles.css?v=contact-actions-2">
+    <link rel="stylesheet" href="styles.css?v=tours-1">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -51,11 +51,12 @@
         <span class="sr-only">Menu</span>
       </button>
       <nav class="site-nav" id="site-nav" data-nav>
+        <a href="#packages">Tour packages</a>
         <a href="#fleet">Vehicles</a>
         <a href="#services">Services</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
-        <a class="nav-cta" href="#booking">Book now</a>
+        <a class="nav-cta" href="#booking">Plan a ride</a>
       </nav>
     </header>
 
@@ -70,83 +71,82 @@
         <div class="hero-overlay"></div>
         <div class="hero-content">
           <div class="hero-copy">
-            <p class="eyebrow">Chauffeur-driven rentals and managed tours</p>
+            <p class="eyebrow">Private tours &amp; car rentals in Pakistan</p>
             <h1>Usman Tour and Travels</h1>
-            <p class="hero-text">Modern chauffeur-driven rentals, airport transfers, business travel, family tours, and route-based booking support across Pakistan.</p>
-            <div class="route-line" aria-label="Popular route types">
-              <span>Airport</span>
-              <span>Islamabad</span>
-              <span>Lahore</span>
-              <span>Northern Areas</span>
-            </div>
+            <p class="hero-text">Explore northern Pakistan with a private driver, or book a car for airport transfers, city rides and business trips.</p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="#booking">Reserve a vehicle</a>
-              <a class="btn btn-secondary" href="#fleet">Explore fleet</a>
+              <a class="btn btn-primary" href="#packages">Explore tour packages <span aria-hidden="true">↓</span></a>
+              <a class="btn btn-secondary" href="#fleet">Browse vehicles</a>
             </div>
           </div>
 
           <form class="booking-card" id="booking" action="server.php" method="post" data-booking-form>
             <input type="hidden" name="form_type" value="modern_booking">
             <div class="form-head">
-              <p class="eyebrow">Quick request</p>
+              <a class="tour-shortcut" href="#packages">Tour packages ↓</a>
+              <p class="eyebrow">Vehicle enquiry</p>
               <h2>Plan your ride</h2>
             </div>
             <div class="form-grid">
               <label>
                 Your name
-              <input name="name" type="text" autocomplete="name" required>
+                <input name="name" type="text" autocomplete="name" required>
               </label>
               <label>
                 Phone
-              <input name="phone" type="tel" autocomplete="tel" required>
+                <input name="phone" type="tel" autocomplete="tel" required>
               </label>
             </div>
-            <label>
-              Email
-              <input name="email" type="email" autocomplete="email" required>
-            </label>
-            <label>
-              Pick-up city
-              <select name="city" required>
-                <option value="">Select city</option>
-                <option>Islamabad</option>
-                <option>Rawalpindi</option>
-                <option>Lahore</option>
-                <option>Karachi</option>
-              </select>
-            </label>
+            <div class="form-grid">
+              <label>
+                Email (optional)
+                <input name="email" type="email" autocomplete="email">
+              </label>
+              <label>
+                Pick-up city
+                <select name="city" required>
+                  <option value="">Select city</option>
+                  <option>Islamabad</option>
+                  <option>Rawalpindi</option>
+                  <option>Lahore</option>
+                  <option>Karachi</option>
+                </select>
+              </label>
+            </div>
             <div class="form-grid">
               <label>
                 Pick-up date
-              <input name="start" type="date" required data-start-date>
+                <input name="start" type="date" required data-start-date>
               </label>
               <label>
                 Return date
-              <input name="end" type="date" required data-end-date>
+                <input name="end" type="date" required data-end-date>
+              </label>
+            </div>
+            <div class="form-grid">
+              <label>
+                Vehicle type
+                <select name="vehicle" required data-vehicle-select>
+                  <option value="">Select vehicle</option>
+                </select>
+              </label>
+              <label>
+                Trip purpose
+                <select name="purpose">
+                  <option>Airport transfer</option>
+                  <option>Local rental</option>
+                  <option>Outstation trip</option>
+                  <option>Holiday planning</option>
+                  <option>Corporate booking</option>
+                </select>
               </label>
             </div>
             <label>
-              Vehicle type
-              <select name="vehicle" required data-vehicle-select>
-                <option value="">Select vehicle</option>
-              </select>
-            </label>
-            <label>
-              Trip purpose
-              <select name="purpose">
-                <option>Airport transfer</option>
-                <option>Local rental</option>
-                <option>Outstation trip</option>
-                <option>Holiday planning</option>
-                <option>Corporate booking</option>
-              </select>
-            </label>
-            <label>
               Trip notes
-              <textarea name="notes" rows="4" placeholder="Tell us anything extra about your trip, for example route, pickup time, luggage, number of passengers, hotel booking, tour guide, or any special request."></textarea>
+              <textarea name="notes" rows="2" placeholder="Route, pickup time, passengers or luggage"></textarea>
             </label>
-            <button class="btn btn-primary btn-full" type="submit">Book now</button>
-            <p class="form-note" data-form-status>We will prepare a request summary instantly.</p>
+            <button class="btn btn-primary btn-full" type="submit">Review request</button>
+            <p class="form-note" data-form-status>Send by WhatsApp or email after review.</p>
           </form>
         </div>
       </section>
@@ -167,6 +167,111 @@
         <div>
           <strong>Pakistan</strong>
           <span>City and outstation trips</span>
+        </div>
+      </section>
+
+      <section id="packages" aria-labelledby="tour-heading">
+        <div class="section">
+          <div class="section-head">
+            <p class="eyebrow">Northern Pakistan</p>
+            <h2 id="tour-heading">Tour packages from Islamabad</h2>
+            <p>Compare five trips and see the plan for each day. Contact us for a quote based on your dates, group size, vehicle and hotel preferences.</p>
+          </div>
+          <div class="tour-grid">
+            <article class="tour-card" data-route="naran3" id="tour-shogran">
+              <div class="tour-photo">
+                <img src="images/shogran.webp" loading="lazy" decoding="async" alt="Siri Paye meadows above Shogran">
+                <span class="tour-duration">3 days · 2 nights</span>
+              </div>
+              <div class="tour-body">
+                <span class="tour-type">Hotel &amp; breakfast</span>
+                <h3>Shogran &amp; Naran</h3>
+                <p>Spend a night in Shogran, cross the Kaghan Valley to Babusar Top and ride a jeep to Lake Saif-ul-Malook.</p>
+                <div class="tour-actions">
+                  <button type="button" class="view-plan" data-panel="plan" aria-haspopup="dialog">View itinerary <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 13 13 3M4 3h9v9"/></svg></button>
+                  <button type="button" class="btn btn-primary" data-panel="quote" aria-haspopup="dialog">Get a quote</button>
+                </div>
+              </div>
+            </article>
+            <article class="tour-card" data-route="naran5" id="tour-lulusar">
+              <div class="tour-photo">
+                <img src="images/lulusar.webp" loading="lazy" decoding="async" alt="Lulusar Lake in the upper Kaghan Valley">
+                <span class="tour-duration">5 days · 4 nights</span>
+              </div>
+              <div class="tour-body">
+                <span class="tour-type">Hotel &amp; breakfast</span>
+                <h3>Naran &amp; Babusar Top</h3>
+                <p>Start in Shogran, then stay three nights in Naran with separate days for Babusar Top and Lake Saif-ul-Malook.</p>
+                <div class="tour-actions">
+                  <button type="button" class="view-plan" data-panel="plan" aria-haspopup="dialog">View itinerary <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 13 13 3M4 3h9v9"/></svg></button>
+                  <button type="button" class="btn btn-primary" data-panel="quote" aria-haspopup="dialog">Get a quote</button>
+                </div>
+              </div>
+            </article>
+            <article class="tour-card" data-route="skardu" id="tour-shangrila" data-vehicle="Private car">
+              <div class="tour-photo">
+                <img src="images/shangrila.webp" loading="lazy" decoding="async" alt="Shangrila Resort on Lower Kachura Lake">
+                <span class="tour-duration">6 days · 5 nights</span>
+              </div>
+              <div class="tour-body">
+                <span class="tour-type">Hotel &amp; breakfast</span>
+                <h3>Skardu &amp; Shigar</h3>
+                <p>Travel via Naran to the Kachura lakes, Shigar Fort and Sarfaranga Cold Desert. Choose a vehicle for your group.</p>
+                <div class="tour-actions">
+                  <button type="button" class="view-plan" data-panel="plan" aria-haspopup="dialog">View itinerary <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 13 13 3M4 3h9v9"/></svg></button>
+                  <button type="button" class="btn btn-primary" data-panel="quote" aria-haspopup="dialog">Get a quote</button>
+                </div>
+              </div>
+            </article>
+            <article class="tour-card" data-route="skardu" id="tour-kachura" data-vehicle="Honda BR-V">
+              <div class="tour-photo">
+                <img src="images/kachura.webp" loading="lazy" decoding="async" alt="Mountain reflections in Upper Kachura Lake">
+                <span class="tour-duration">6 days · 5 nights</span>
+              </div>
+              <div class="tour-body">
+                <span class="tour-type">Hotel &amp; breakfast</span>
+                <h3>Skardu by Honda BR-V</h3>
+                <p>Follow the same Naran, Skardu and Shigar route with a Honda BR-V and a private driver.</p>
+                <div class="tour-actions">
+                  <button type="button" class="view-plan" data-panel="plan" aria-haspopup="dialog">View itinerary <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 13 13 3M4 3h9v9"/></svg></button>
+                  <button type="button" class="btn btn-primary" data-panel="quote" aria-haspopup="dialog">Get a quote</button>
+                </div>
+              </div>
+            </article>
+            <article class="tour-card" data-route="neelum" id="tour-arang-kel">
+              <div class="tour-photo">
+                <img src="images/arang-kel.webp" loading="lazy" decoding="async" alt="Morning in the village of Arang Kel">
+                <span class="tour-duration">8 days · 7 nights</span>
+              </div>
+              <div class="tour-body">
+                <span class="tour-type">Transport only</span>
+                <h3>Neelum Valley</h3>
+                <p>Travel through Keran, Arang Kel and Taobutt, then on to Murree. Stays and meals are separate. We’ll confirm your drop-off with your quote.</p>
+                <div class="tour-actions">
+                  <button type="button" class="view-plan" data-panel="plan" aria-haspopup="dialog">View itinerary <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 13 13 3M4 3h9v9"/></svg></button>
+                  <button type="button" class="btn btn-primary" data-panel="quote" aria-haspopup="dialog">Get a quote</button>
+                </div>
+              </div>
+            </article>
+            <aside class="tour-help">
+              <p class="eyebrow">Custom trips</p>
+              <h3>Have another route in mind?</h3>
+              <p>Tell us where you want to go, when you’d like to leave and how many people are travelling. We’ll help you choose a vehicle and places to stay.</p>
+              <a class="btn btn-secondary" href="https://wa.me/923329271420?text=Hello%2C%20I%27d%20like%20help%20planning%20a%20custom%20tour." target="_blank" rel="noopener">Plan on WhatsApp</a>
+              <a href="tel:+923329271420">Call +92 332 9271420</a>
+            </aside>
+          </div>
+          <details class="tour-credits">
+            <summary>Destination photo credits</summary>
+            <p>Wikimedia Commons photos resized for the web. Each retains the licence linked below.</p>
+            <ul>
+              <li><a href="https://commons.wikimedia.org/wiki/File:Siri_Paye,_Shogran,_Kaghan_Valley.jpg">Siri Paye, Shogran, Kaghan Valley</a> by Adeel ur Rehman Mughal · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+              <li><a href="https://commons.wikimedia.org/wiki/File:Lulusar_Lake,_Naran,_KPK,_Pakistan.JPG">Lulusar Lake, Naran, KPK, Pakistan</a> by irfan muhammad · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
+              <li><a href="https://commons.wikimedia.org/wiki/File:Shangrila,_Lower_Kachura_Lake.jpg">Shangrila, Lower Kachura Lake</a> by Hasanijaz · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+              <li><a href="https://commons.wikimedia.org/wiki/File:Upper-Kachora-Lake.jpg">Upper-Kachora-Lake</a> by Syedusman · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+              <li><a href="https://commons.wikimedia.org/wiki/File:Arang_Kel_Morning.jpg">Arang Kel Morning</a> by Kashifrehan1805 · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+            </ul>
+          </details>
         </div>
       </section>
 
@@ -205,7 +310,7 @@
           <article class="service-card" data-reveal>
             <img src="images/trip.jpg" alt="Mountain road holiday trip" loading="lazy" decoding="async">
             <h3>Family tour planning</h3>
-            <p>Northern areas, intercity travel, hotel coordination, luggage planning, and vehicle suggestions by group size.</p>
+            <p>Northern areas, intercity travel, hotel coordination and vehicles for your group. <a class="text-link" href="#packages">See tour packages</a></p>
           </article>
           <article class="service-card" data-reveal>
             <img src="images/bmw%207series.jpg" alt="Executive car for corporate and protocol rides" loading="lazy" decoding="async">
@@ -226,7 +331,7 @@
           <h3>Why customers choose us</h3>
           <ul>
             <li>Current sedans, SUVs, executive cars, and vans</li>
-            <li>Route-based quotes instead of outdated fixed prices</li>
+            <li>Personalised quotes for your route and group</li>
             <li>Booking notes for luggage, pickup time, hotels, and tour guide needs</li>
             <li>Phone, email, and Facebook follow-up options</li>
           </ul>
@@ -237,7 +342,7 @@
         <div>
           <p class="eyebrow">Contact</p>
           <h2>Ready when your trip is</h2>
-          <p>Send a booking request or call the team for availability, final pricing, and route planning.</p>
+          <p>Send a booking request or call the team for availability, a quote, and route planning.</p>
         </div>
         <div class="contact-cards">
           <a href="https://www.facebook.com/Usmantourstravel" target="_blank" rel="noopener">
@@ -285,9 +390,9 @@
       </a>
     </div>
 
-    <dialog class="booking-dialog" data-dialog>
+    <dialog class="booking-dialog" aria-label="Review ride request" data-dialog>
       <button class="dialog-close" type="button" aria-label="Close" data-dialog-close>&times;</button>
-      <h2>Send booking request</h2>
+      <h2>Review your ride</h2>
       <p data-dialog-content></p>
       <div class="dialog-actions">
         <a class="btn btn-primary" data-whatsapp-link href="https://wa.me/923329271420" target="_blank" rel="noopener">Send on WhatsApp</a>
@@ -296,6 +401,42 @@
       </div>
     </dialog>
 
-    <script src="app.js"></script>
+    <dialog class="booking-dialog tour-dialog" aria-labelledby="tour-name" id="tour-dialog">
+      <div class="tour-top">
+        <button class="dialog-close" type="button" aria-label="Close tour details" autofocus>&times;</button>
+        <p class="tour-type" id="tour-meta"></p>
+        <h2 id="tour-name"></h2>
+      </div>
+      <div id="tour-plan">
+        <div class="plan-content">
+          <h3>What’s included</h3>
+          <p id="tour-inclusions"></p>
+          <h3>Day by day</h3>
+          <ol id="tour-days"></ol>
+          <p class="tour-note">Mountain routes depend on weather and road access. We’ll confirm the route and availability for your dates.</p>
+        </div>
+        <div class="plan-footer">
+          <button type="button" class="btn btn-primary btn-full" data-panel="quote">Get a quote</button>
+        </div>
+      </div>
+      <form id="tour-quote">
+        <p id="quote-hint"></p>
+        <div class="form-grid">
+          <label>Departure date<input type="date" name="departure"></label>
+          <label>Travellers<input type="number" min="1" step="1" inputmode="numeric" name="group" placeholder="Group size"></label>
+        </div>
+        <label>Vehicle preference<select name="transport"></select></label>
+        <label id="hotel-field">Hotel preference<select name="hotel"></select></label>
+        <p class="tour-note">All fields are optional. Review your message in WhatsApp before sending.</p>
+        <button class="btn btn-primary btn-full" type="submit">Get a quote on WhatsApp</button>
+        <div class="quote-links">
+          <button type="button" class="view-plan" data-panel="plan">View itinerary</button>
+          <a class="text-link" href="tel:+923329271420">Call us</a>
+          <a class="text-link" id="tour-email">Email us</a>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="app.js?v=tours-1"></script>
   </body>
 </html>

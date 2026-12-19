@@ -219,7 +219,7 @@ function buildWhatsApp(summary) {
   const message = [
     "Booking request - Usman Tour and Travels",
     "",
-    summary.replaceAll(". ", ".\n")
+    summary
   ].join("\n");
 
   return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
@@ -227,7 +227,7 @@ function buildWhatsApp(summary) {
 
 function buildMailto(summary) {
   const subject = encodeURIComponent("Usman Tour and Travels booking request");
-  const body = encodeURIComponent(summary.replaceAll(". ", ".\n"));
+  const body = encodeURIComponent(summary);
   return `mailto:${bookingEmail}?subject=${subject}&body=${body}`;
 }
 
@@ -292,15 +292,18 @@ bookingForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const formData = new FormData(bookingForm);
   const data = Object.fromEntries(formData.entries());
-  const tripNotes = data.notes ? ` Notes: ${data.notes}.` : "";
-  const summary = `Booking request from ${data.name}. Phone: ${data.phone}. Email: ${data.email}. Vehicle: ${data.vehicle}. City: ${data.city}. Pick-up date: ${data.start}. Return date: ${data.end}. Purpose: ${data.purpose}.${tripNotes} Please confirm availability and final pricing.`;
+  const summary = [
+    `Name: ${data.name}`, `Phone: ${data.phone}`, data.email && `Email: ${data.email}`,
+    `Vehicle: ${data.vehicle}`, `City: ${data.city}`,
+    `Pick-up: ${data.start}`, `Return: ${data.end}`, `Purpose: ${data.purpose}`,
+    data.notes && `Notes: ${data.notes}`, "Please confirm availability and send a quote."
+  ].filter(Boolean).join("\n");
   const whatsappUrl = buildWhatsApp(summary);
 
-  dialogContent.textContent = "Your booking request is ready. Choose WhatsApp, email, or call below to send the request to Usman Tour and Travels.";
+  dialogContent.textContent = summary;
   whatsappLink.href = whatsappUrl;
   mailLink.href = buildMailto(summary);
-  formStatus.textContent = "Booking request ready. Choose WhatsApp, email, or call from the popup.";
-  bookingForm.reset();
+  formStatus.textContent = "Send by WhatsApp or email after review.";
 
   if (typeof dialog.showModal === "function") {
     dialog.showModal();
@@ -318,7 +321,7 @@ setFleetCount();
 setDateMinimums();
 
 let slideIndex = 0;
-setInterval(() => {
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => {
   slides[slideIndex].classList.remove("is-active");
   slideIndex = (slideIndex + 1) % slides.length;
   slides[slideIndex].classList.add("is-active");
@@ -326,3 +329,133 @@ setInterval(() => {
 
 fillVehicleOptions();
 renderVehicles();
+
+// Both Skardu packages share the route but have separate vehicle enquiries.
+const toShogran = "From Islamabad, take the Hazara Motorway to Balakot. Stop at Kiwai Waterfall and stay in Shogran.";
+const toBabusar = "Visit Batakundi, Lulusar Lake and Babusar Top, then return to Naran for the night.";
+const backToIslamabad = "Leave Naran after breakfast and stop for sightseeing on the way back to Islamabad.";
+const tourRoutes = {
+  naran3: [
+    toShogran,
+    "Travel through Mahandri and the Kaghan Valley to Naran. Continue via Batakundi, Jalkhand and Lulusar Lake to Babusar Top. Stay in Naran.",
+    "Take an early jeep to Lake Saif-ul-Malook. Return to Naran and drive back to Islamabad."
+  ],
+  naran5: [
+    toShogran,
+    "Head down to Kiwai, then travel through Paras and the Kaghan Valley to Naran. Stay in Naran for three nights.",
+    toBabusar,
+    "Take a jeep to Lake Saif-ul-Malook and spend the rest of the day exploring Naran.",
+    backToIslamabad
+  ],
+  skardu: [
+    "Leave Islamabad via the Hazara Motorway. Stop in Balakot and at Kiwai Waterfall before reaching Naran.",
+    "Drive via Batakundi, Lulusar Lake, Babusar Top and the Three Junctions viewpoint to Skardu.",
+    "Explore Shangrila Resort, Upper Kachura Lake, Soq Valley and Manthokha Waterfall.",
+    "Visit Shigar Fort, Sarfaranga Cold Desert and Amburiq Mosque. Hike up to Kharpocho Fort, with an optional stop at Blind Lake.",
+    "Return from Skardu to Naran with sightseeing stops along the way.",
+    backToIslamabad
+  ],
+  neelum: [
+    "Leave Islamabad for Keran or Upper Neelum via Kohala and Muzaffarabad. Stop at Dhani and Kutton waterfalls.",
+    "Travel through Sharda and take a jeep to Kel. Ride the cable car, then hike about 30 minutes to Arang Kel.",
+    "Spend the day exploring Arang Kel and stay a second night in the village.",
+    "Return to Kel and continue by jeep to Taobutt for the night.",
+    "Explore Taobutt before returning to Keran.",
+    "Drive to Muzaffarabad with sightseeing stops along the way.",
+    "Visit Pir Chinasi, then continue to Murree for the night.",
+    "Visit the Patriata chairlift. We’ll confirm your final drop-off when we prepare your quote."
+  ]
+};
+
+const tourDialog = document.querySelector("#tour-dialog");
+const tourPlan = document.querySelector("#tour-plan");
+const tourQuote = document.querySelector("#tour-quote");
+const tourEmail = document.querySelector("#tour-email");
+const tourFields = tourQuote.elements;
+let activeTour;
+
+function tourMessage() {
+  const values = Object.fromEntries(new FormData(tourQuote));
+  return [
+    "Hello Usman Tour and Travels, please send me a quote.",
+    activeTour.querySelector("h3").textContent + " · " + activeTour.querySelector(".tour-duration").textContent,
+    "Pickup: Islamabad",
+    values.departure && "Departure: " + values.departure,
+    values.group && "Travellers: " + values.group,
+    "Vehicle: " + values.transport,
+    values.hotel ? "Hotel: " + values.hotel : "Transport only. Please confirm the final drop-off.",
+    "Please confirm availability and what’s included."
+  ].filter(Boolean).join("\n");
+}
+
+function updateTourEmail() {
+  tourEmail.href = `mailto:${bookingEmail}?subject=Tour%20quote%20request&body=${encodeURIComponent(tourMessage())}`;
+}
+
+function setTourPanel(panel) {
+  tourPlan.hidden = panel !== "plan";
+  tourQuote.hidden = panel !== "quote";
+  if (!tourDialog.open) tourDialog.showModal();
+  tourDialog.scrollTop = 0;
+  tourDialog.querySelector(".dialog-close").focus({preventScroll:true});
+}
+
+function loadTour(card) {
+  activeTour = card;
+  const route = card.dataset.route;
+  const days = tourRoutes[route];
+  const transportOnly = route === "neelum";
+  const hotels = ["Help me choose", "Standard Plus", "Deluxe"];
+  if (route !== "naran3") hotels.splice(1, 0, "Standard");
+  const cars = ["Help me choose", "Honda BR-V", "Sedan", "SUV / 4×4", "Van or coaster"];
+  const service = card.dataset.vehicle || "Honda BR-V";
+  const included = [service + " with driver, fuel, tolls and parking."];
+  if (transportOnly) {
+    included.push("Jeep travel to Kel and Taobutt is included. Arrange accommodation and meals separately. Cable car and chairlift tickets are extra.");
+  } else {
+    included.push(`${days.length - 1} nights in hotels with breakfast. Hotel options include ${hotels.slice(1).join(", ")}.`);
+    if (route !== "skardu") included.push("Jeep service for Shogran, Siri Paye and Lake Saif-ul-Malook is included.");
+    included.push("Other meals, entry tickets and personal expenses are separate.");
+  }
+  document.querySelector("#tour-inclusions").textContent = included.join(" ");
+  document.querySelector("#tour-name").textContent = card.querySelector("h3").textContent;
+  document.querySelector("#tour-meta").textContent = "From Islamabad · " + card.querySelector(".tour-duration").textContent;
+  document.querySelector("#tour-days").replaceChildren(...days.map((day, i) => {
+    const item = document.createElement("li");
+    const label = document.createElement("strong");
+    label.textContent = "Day " + (i + 1);
+    item.append(label, document.createTextNode(day));
+    return item;
+  }));
+  document.querySelector("#quote-hint").textContent = transportOnly
+    ? "Transport only. Hotels and meals are separate. We’ll confirm your drop-off with your quote."
+    : card.dataset.vehicle === "Honda BR-V"
+      ? "This trip includes a Honda BR-V. Choose a hotel or ask us to suggest one."
+      : "Choose your preferred hotel and vehicle, or let us suggest options for your group.";
+  tourFields.departure.min = startDateInput.min;
+  const options = card.dataset.vehicle === "Honda BR-V" ? [service] : cars;
+  tourFields.transport.replaceChildren(...options.map(car => new Option(car, car)));
+  if (service === "Honda BR-V") tourFields.transport.value = service;
+  tourFields.hotel.replaceChildren(...hotels.map(hotel => new Option(hotel, hotel)));
+  tourFields.hotel.disabled = transportOnly;
+  document.querySelector("#hotel-field").hidden = transportOnly;
+  updateTourEmail();
+}
+
+document.querySelector(".tour-grid").addEventListener("click", event => {
+  const button = event.target.closest("[data-panel]");
+  if (!button) return;
+  const card = button.closest(".tour-card");
+  if (activeTour !== card) loadTour(card);
+  setTourPanel(button.dataset.panel);
+});
+tourDialog.addEventListener("click", event => {
+  const button = event.target.closest("[data-panel]");
+  if (button) setTourPanel(button.dataset.panel);
+});
+tourDialog.querySelector(".dialog-close").addEventListener("click", () => tourDialog.close());
+tourQuote.addEventListener("input", updateTourEmail);
+tourQuote.addEventListener("submit", event => {
+  event.preventDefault();
+  window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(tourMessage())}`, "_blank", "noopener");
+});
