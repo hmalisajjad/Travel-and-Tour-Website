@@ -334,12 +334,16 @@ function updateService() {
   updateDates();
 }
 
+function selectedServiceName() {
+  return bookingForm.querySelector('input[name="purpose"]:checked').labels[0].textContent.trim();
+}
+
 function setBookingStep(contact) {
   tripStep.hidden = contact;
   contactStep.hidden = contactStep.disabled = !contact;
   bookingForm.querySelector("[data-step]").textContent = contact ? "Step 2 of 2" : "Step 1 of 2";
   bookingHeading.textContent = contact ? "Contact details" : "Plan your trip";
-  bookingForm.querySelector("[data-service-name]").textContent = fields.purpose.selectedOptions[0].text;
+  bookingForm.querySelector("[data-service-name]").textContent = selectedServiceName();
   nextButton.textContent = contact ? "Review request" : "Continue to contact details";
   formStatus.textContent = contact ? "Send by WhatsApp or email after review." : "Review your request before sending it.";
   bookingHeading.focus({preventScroll: true});
@@ -347,8 +351,8 @@ function setBookingStep(contact) {
 }
 
 function bookingSummary() {
-  const lines = [];
-  for (const control of bookingForm.querySelectorAll("input, select, textarea")) {
+  const lines = [`Service: ${selectedServiceName()}`];
+  for (const control of bookingForm.querySelectorAll('input:not([type="radio"]), select, textarea')) {
     if (control.matches(":disabled")) continue;
     const value = control.tagName === "SELECT" ? control.selectedOptions[0].label : control.value.trim();
     if (!value) continue;
@@ -377,7 +381,7 @@ function initBooking() {
 
 bookingForm.addEventListener("change", event => {
   if (event.target === fields.package && !fields.package.value) fields.holidayEnd.value = "";
-  if (event.target.tagName === "SELECT") updateService();
+  if (event.target.matches('select, input[name="purpose"]')) updateService();
 });
 bookingForm.addEventListener("input", event => {
   const control = event.target;

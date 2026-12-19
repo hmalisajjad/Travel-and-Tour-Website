@@ -1314,11 +1314,71 @@ body:has(dialog[open]) { overflow: hidden; }
 
 /* Service-specific booking steps */
 .booking-card fieldset { border: 0; min-width: 0; margin: 0; padding: 0; }
-.booking-card [name="purpose"] {
+.booking-card .service-picker { margin-bottom: 16px; }
+.service-picker legend {
+  margin-bottom: 8px;
+  padding: 0;
+  color: #32434b;
+  font-size: .88rem;
+  font-weight: 800;
+}
+.service-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.service-options label {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid #ccd9de;
+  border-radius: var(--radius);
+  background: white;
+  font-size: .84rem;
+  line-height: 1.25;
+  font-weight: 700;
+  cursor: pointer;
+}
+.service-options label:last-child { grid-column: 1 / -1; }
+.service-options svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--teal);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.service-options input {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  min-height: 0;
+  padding: 0;
+  margin: 0 0 0 auto;
+  accent-color: var(--teal);
+  cursor: pointer;
+}
+.service-options label:hover { border-color: var(--teal); }
+.service-options label:has(:checked) {
   border-color: var(--teal);
+  box-shadow: inset 0 0 0 1px var(--teal);
   background: #edf7f6;
   color: #104c50;
-  font-weight: 750;
+}
+.service-options label:has(:focus-visible) {
+  outline: 3px solid var(--brand);
+  outline-offset: 1px;
+}
+@media (max-width: 460px) {
+  .service-options label { padding: 8px; gap: 6px; }
+}
+@media (max-width: 359px) {
+  .service-options { grid-template-columns: minmax(0, 1fr); }
 }
 .booking-card input, .booking-card select, .booking-card textarea {
   font-weight: 500;
