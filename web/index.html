@@ -17,7 +17,7 @@
     <link rel="apple-touch-icon" href="images/logo-usman-tour-travel-192.png">
     <link rel="preload" as="image" href="images/logo-usman-tour-travel-192.png">
     <link rel="preload" as="image" href="images/Corolla-X.jpg">
-    <link rel="stylesheet" href="styles.css?v=fleet-2">
+    <link rel="stylesheet" href="styles.css?v=booking-3">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -81,73 +81,172 @@
             </div>
           </div>
 
-          <form class="booking-card" id="booking" action="server.php" method="post" data-booking-form>
-            <input type="hidden" name="form_type" value="modern_booking">
+          <form class="booking-card" id="booking" data-booking-form>
             <div class="form-head">
               <a class="tour-shortcut" href="#packages">Tour packages ↓</a>
-              <p class="eyebrow">Vehicle enquiry</p>
-              <h2>Plan your ride</h2>
+              <p class="eyebrow" data-step>Step 1 of 2</p>
+              <h2 tabindex="-1" data-booking-heading>Plan your trip</h2>
             </div>
-            <div class="form-grid">
-              <label>
-                Your name
-                <input name="name" type="text" autocomplete="name" required>
+            <noscript>Please enable JavaScript or <a class="text-link" href="https://wa.me/923329271420">request a quote on WhatsApp</a>.</noscript>
+            <div data-trip-step>
+              <label>Service
+                <select name="purpose" aria-controls="trip-fields">
+                  <option value="airport">Airport transfer</option>
+                  <option value="local" selected>Local rental</option>
+                  <option value="outstation">Outstation trip</option>
+                  <option value="holiday">Holiday planning</option>
+                  <option value="corporate">Corporate booking</option>
+                </select>
               </label>
-              <label>
-                Phone
-                <input name="phone" type="tel" autocomplete="tel" required>
-              </label>
-            </div>
-            <div class="form-grid">
-              <label>
-                Email (optional)
-                <input name="email" type="email" autocomplete="email">
-              </label>
-              <label>
-                Pick-up city
-                <select name="city" required>
-                  <option value="">Select city</option>
-                  <option>Islamabad</option>
-                  <option>Rawalpindi</option>
-                  <option>Lahore</option>
-                  <option>Karachi</option>
+              <div id="trip-fields">
+                <fieldset data-service="airport" hidden disabled>
+                  <legend class="sr-only">Airport transfer details</legend>
+                  <div class="trip-grid">
+                    <label>Transfer type
+                      <select name="transfer">
+                        <option value="pickup">Airport pickup</option>
+                        <option value="dropoff">Airport drop-off</option>
+                      </select>
+                    </label>
+                    <label><span data-airport-label>Pickup airport</span>
+                      <input name="airport" placeholder="Name or code" list="airports" required>
+                    </label>
+                    <label class="wide"><span data-address-label>Drop-off location</span>
+                      <input name="address" placeholder="Hotel, address or landmark" required>
+                    </label>
+                    <label>Pickup date<input type="date" name="pickupDate" required></label>
+                    <label>Pickup time<input type="time" name="pickupTime" required></label>
+                    <label>Passengers<input type="number" inputmode="numeric" name="airPassengers" min="1" value="1" required></label>
+                    <label>Bags<input type="number" inputmode="numeric" name="bags" min="0" placeholder="Optional"></label>
+                    <label class="wide">Flight number (optional)<input name="flight" placeholder="e.g. PK 301" autocapitalize="characters"></label>
+                    <label><span data-flight-day>Flight arrival date</span><input type="date" name="flightDate"></label>
+                    <label><span data-flight-time>Flight arrival time</span><input type="time" name="flightTime"></label>
+                  </div>
+                  <p class="field-help">Use local airport time. Leave flight details blank if unknown.</p>
+                  <datalist id="airports">
+                    <option value="Islamabad International (ISB)"></option>
+                    <option value="Allama Iqbal International, Lahore (LHE)"></option>
+                    <option value="Jinnah International, Karachi (KHI)"></option>
+                    <option value="Peshawar International (PEW)"></option>
+                    <option value="Skardu International (KDU)"></option>
+                  </datalist>
+                </fieldset>
+
+                <fieldset data-service="local">
+                  <legend class="sr-only">Local rental details</legend>
+                  <label>Pickup city<input name="city" list="cities" placeholder="Select or enter your city" required></label>
+                  <label>Pickup location<input name="localPickup" placeholder="Hotel, address or landmark" required></label>
+                  <div class="trip-grid">
+                    <label>Pickup date<input type="date" name="start" required></label>
+                    <label>Pickup time<input type="time" name="localTime" required></label>
+                    <label>Rental duration
+                      <select name="duration">
+                        <option value="hourly">Hourly</option>
+                        <option value="day" selected>Full day</option>
+                        <option value="multi">Multiple days</option>
+                      </select>
+                    </label>
+                    <label>Passengers<input type="number" inputmode="numeric" name="localPassengers" min="1" value="1" required></label>
+                    <label class="wide" hidden>Number of hours<input type="number" inputmode="numeric" name="hours" min="1" max="24" disabled required></label>
+                    <label class="wide" hidden>Last rental date<input type="date" name="rentalEnd" disabled required></label>
+                  </div>
+                </fieldset>
+
+                <fieldset data-service="outstation" hidden disabled>
+                  <legend class="sr-only">Outstation trip details</legend>
+                  <label>Trip type
+                    <select name="journey">
+                      <option value="oneway">One-way</option>
+                      <option value="round">Round trip</option>
+                    </select>
+                  </label>
+                  <label>Pickup location<input name="origin" placeholder="City and pickup address" required></label>
+                  <label>Destination<input name="destination" placeholder="City or drop-off location" required></label>
+                  <div class="trip-grid">
+                    <label>Departure date<input type="date" name="departure" required></label>
+                    <label>Departure time<input type="time" name="departureTime" required></label>
+                    <label>Passengers<input type="number" inputmode="numeric" name="roadPassengers" min="1" value="1" required></label>
+                    <label hidden>Return date<input type="date" name="end" required disabled></label>
+                  </div>
+                </fieldset>
+
+                <fieldset data-service="holiday" hidden disabled>
+                  <legend class="sr-only">Holiday details</legend>
+                  <label>Tour package
+                    <select name="package"><option value="">Custom trip</option></select>
+                  </label>
+                  <p class="field-help" data-package-note hidden></p>
+                  <label>Destination<input name="holidayDestination" placeholder="Where would you like to go?" required></label>
+                  <label>Departure city<input name="departureCity" list="cities" value="Islamabad" required></label>
+                  <div class="trip-grid">
+                    <label>Departure date<input type="date" name="holidayStart" required></label>
+                    <label>Return date<input type="date" name="holidayEnd" required></label>
+                    <label>Adults<input type="number" inputmode="numeric" name="adults" min="1" value="2" required></label>
+                    <label>Children<input type="number" inputmode="numeric" name="children" min="0" value="0"></label>
+                    <label>Hotel category
+                      <select name="hotel">
+                        <option>Suggest one</option>
+                        <option>Standard</option>
+                        <option>Standard Plus</option>
+                        <option>Deluxe</option>
+                      </select>
+                    </label>
+                    <label>Rooms<input type="number" inputmode="numeric" name="rooms" min="1" placeholder="Optional"></label>
+                  </div>
+                </fieldset>
+
+                <fieldset data-service="corporate" hidden disabled>
+                  <legend class="sr-only">Corporate booking details</legend>
+                  <label>Company name<input name="company" autocomplete="organization" required></label>
+                  <label>Corporate service
+                    <select name="businessService">
+                      <option>Staff transport</option>
+                      <option>Executive travel</option>
+                      <option>Event transport</option>
+                    </select>
+                  </label>
+                  <label>Pickup location<input name="businessPickup" placeholder="City and pickup address" required></label>
+                  <label>Drop-off location<input name="businessDrop" placeholder="Destination or office address" required></label>
+                  <div class="trip-grid">
+                    <label>Start date<input type="date" name="businessStart" required></label>
+                    <label>Pickup time (optional)<input type="time" name="businessTime"></label>
+                    <label>Booking duration
+                      <select name="frequency"><option>Daily</option><option>Weekly</option><option>Monthly</option></select>
+                    </label>
+                    <label>Vehicles needed<input type="number" inputmode="numeric" name="count" min="1" value="1" required></label>
+                  </div>
+                </fieldset>
+              </div>
+              <datalist id="cities">
+                <option value="Islamabad"></option><option value="Rawalpindi"></option>
+                <option value="Lahore"></option><option value="Karachi"></option>
+              </datalist>
+              <label>Vehicle preference
+                <select name="vehicle" data-vehicle-select>
+                  <option>Recommend me a vehicle</option>
+                  <optgroup label="Vehicle categories">
+                    <option>Sedan</option><option>SUV / 4×4</option>
+                    <option>Luxury car</option><option>Van or coaster</option>
+                  </optgroup>
+                  <optgroup label="Specific vehicles" data-models></optgroup>
                 </select>
               </label>
             </div>
-            <div class="form-grid">
-              <label>
-                Pick-up date
-                <input name="start" type="date" required data-start-date>
+            <fieldset data-contact-step hidden disabled>
+              <legend class="sr-only">Contact information</legend>
+              <div class="trip-recap">
+                <strong data-service-name></strong>
+                <button type="button" class="view-plan" data-edit-trip>Edit trip</button>
+              </div>
+              <label><span data-name-label>Your name</span><input name="name" autocomplete="name" required></label>
+              <label>WhatsApp number<input name="phone" type="tel" autocomplete="tel" placeholder="+92 300 1234567" pattern="(?=(?:[^0-9]*[0-9]){7,15}[^0-9]*$)[+0-9 \(\)\-]+" title="Enter a phone number with 7 to 15 digits" required></label>
+              <label>Email (optional)<input name="email" type="email" autocomplete="email"></label>
+              <label>Additional instructions (optional)
+                <textarea name="notes" rows="2" maxlength="500" placeholder="Special requests, extra stops or luggage"></textarea>
               </label>
-              <label>
-                Return date
-                <input name="end" type="date" required data-end-date>
-              </label>
-            </div>
-            <div class="form-grid">
-              <label>
-                Vehicle type
-                <select name="vehicle" required data-vehicle-select>
-                  <option value="">Select vehicle</option>
-                </select>
-              </label>
-              <label>
-                Trip purpose
-                <select name="purpose">
-                  <option>Airport transfer</option>
-                  <option>Local rental</option>
-                  <option>Outstation trip</option>
-                  <option>Holiday planning</option>
-                  <option>Corporate booking</option>
-                </select>
-              </label>
-            </div>
-            <label>
-              Trip notes
-              <textarea name="notes" rows="2" placeholder="Route, pickup time, passengers or luggage"></textarea>
-            </label>
-            <button class="btn btn-primary btn-full" type="submit">Review request</button>
-            <p class="form-note" data-form-status>Send by WhatsApp or email after review.</p>
+            </fieldset>
+            <button class="btn btn-primary btn-full" type="submit" data-next disabled>Continue to contact details</button>
+            <p class="form-note" data-form-status role="status">Review your request before sending it.</p>
           </form>
         </div>
       </section>
@@ -444,13 +543,14 @@
       </a>
     </div>
 
-    <dialog class="booking-dialog" aria-label="Review ride request" data-dialog>
+    <dialog class="booking-dialog" aria-label="Review booking request" data-dialog>
       <button class="dialog-close" type="button" aria-label="Close" data-dialog-close>&times;</button>
-      <h2>Review your ride</h2>
+      <h2>Review your request</h2>
       <p data-dialog-content></p>
       <div class="dialog-actions">
         <a class="btn btn-primary" data-whatsapp-link href="https://wa.me/923329271420" target="_blank" rel="noopener">Send on WhatsApp</a>
         <a class="btn btn-secondary" data-mail-link href="mailto:alisajjad251992@gmail.com">Email request</a>
+        <button type="button" class="btn btn-secondary" data-revise>Edit request</button>
         <a class="btn btn-secondary" href="tel:+923329271420">Call to book</a>
       </div>
     </dialog>
@@ -491,6 +591,6 @@
       </form>
     </dialog>
 
-    <script src="app.js?v=fleet-2"></script>
+    <script src="app.js?v=booking-3"></script>
   </body>
 </html>

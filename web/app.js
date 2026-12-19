@@ -130,8 +130,6 @@ const vehicleSelect = document.querySelector("[data-vehicle-select]");
 const bookingForm = document.querySelector("[data-booking-form]");
 const formStatus = document.querySelector("[data-form-status]");
 const fleetCount = document.querySelector("[data-fleet-count]");
-const startDateInput = document.querySelector("[data-start-date]");
-const endDateInput = document.querySelector("[data-end-date]");
 const dialog = document.querySelector("[data-dialog]");
 const dialogContent = document.querySelector("[data-dialog-content]");
 const mailLink = document.querySelector("[data-mail-link]");
@@ -172,31 +170,9 @@ function renderVehicles(category = "all") {
   observeRevealItems(grid.querySelectorAll("[data-reveal]"));
 }
 
-function fillVehicleOptions() {
-  vehicleSelect.innerHTML += vehicles.map((vehicle) => `<option>${vehicle.name}</option>`).join("");
-}
-
 function setFleetCount() {
   if (!fleetCount) return;
   fleetCount.textContent = String(vehicles.length);
-}
-
-function setDateMinimums() {
-  if (!startDateInput || !endDateInput) return;
-
-  const today = new Date();
-  today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
-  const minDate = today.toISOString().slice(0, 10);
-
-  startDateInput.min = minDate;
-  endDateInput.min = minDate;
-
-  startDateInput.addEventListener("change", () => {
-    endDateInput.min = startDateInput.value || minDate;
-    if (endDateInput.value && endDateInput.value < endDateInput.min) {
-      endDateInput.value = endDateInput.min;
-    }
-  });
 }
 
 function buildWhatsApp(summary) {
@@ -264,45 +240,189 @@ filterBar.addEventListener("click", (event) => {
   renderVehicles(button.dataset.filter);
 });
 
-grid.addEventListener("click", (event) => {
+// Only the active service and applicable fields participate in validation and the request.
+const fields = bookingForm.elements;
+const tripStep = bookingForm.querySelector("[data-trip-step]");
+const contactStep = bookingForm.querySelector("[data-contact-step]");
+const bookingHeading = bookingForm.querySelector("[data-booking-heading]");
+const nextButton = bookingForm.querySelector("[data-next]");
+const serviceGroups = bookingForm.querySelectorAll("[data-service]");
+const packageCards = new Map([...document.querySelectorAll(".tour-card")].map(card => [card.id, card]));
+
+function localDate() {
+  const now = new Date();
+  now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+  return now.toISOString().slice(0, 10);
+}
+
+function addDays(date, days) {
+  const value = new Date(date + "T00:00:00Z");
+  value.setUTCDate(value.getUTCDate() + days);
+  return value.toISOString().slice(0, 10);
+}
+
+function showField(control, show) {
+  control.closest("label").hidden = !show;
+  control.disabled = !show;
+}
+
+function updateDates() {
+  const today = localDate();
+  bookingForm.querySelectorAll('input[type="date"]').forEach(input => input.min = today);
+  fields.end.min = fields.departure.value || today;
+  fields.rentalEnd.min = fields.start.value ? addDays(fields.start.value, 1) : today;
+  fields.holidayEnd.min = fields.holidayStart.value || today;
+  const card = packageCards.get(fields.package.value);
+  if (card) {
+    const nights = tourRoutes[card.dataset.route].length - 1;
+    fields.holidayEnd.value = fields.holidayStart.value ? addDays(fields.holidayStart.value, nights) : "";
+  }
+
+  const pickup = fields.transfer.value === "pickup";
+  const pickupDate = fields.pickupDate.value;
+  const flightDate = fields.flightDate.value;
+  if (pickup) fields.flightDate.max = pickupDate;
+  else {
+    fields.flightDate.max = "";
+    fields.flightDate.min = pickupDate || today;
+  }
+  const timed = pickupDate && pickupDate === flightDate && fields.flightTime.value && fields.pickupTime.value;
+  const invalid = timed && (pickup ? fields.flightTime.value > fields.pickupTime.value
+    : fields.flightTime.value < fields.pickupTime.value);
+  fields.flightTime.setCustomValidity(!invalid ? "" : pickup
+    ? "Choose a pickup time at or after the flight arrives."
+    : "Choose a pickup time at or before the flight departs.");
+}
+
+function updatePackage() {
+  const card = packageCards.get(fields.package.value);
+  const transportOnly = card?.dataset.route === "neelum";
+  showField(fields.holidayDestination, !card);
+  showField(fields.hotel, !transportOnly);
+  showField(fields.rooms, !transportOnly);
+  const standard = fields.hotel.options[1];
+  standard.disabled = card?.dataset.route === "naran3";
+  if (standard.disabled && standard.selected) fields.hotel.selectedIndex = 0;
+  fields.holidayEnd.readOnly = Boolean(card);
+  const hint = bookingForm.querySelector("[data-package-note]");
+  hint.hidden = !card;
+  const duration = card?.querySelector(".tour-duration").textContent;
+  hint.textContent = !card ? "" : duration + (transportOnly
+    ? " · Transport only. We’ll confirm your drop-off with your quote."
+    : " · Return date calculated from departure.");
+  const fixedVehicle = card?.dataset.vehicle === "Honda BR-V";
+  showField(vehicleSelect, !fixedVehicle);
+  if (fixedVehicle) hint.textContent += " This package includes a Honda BR-V.";
+}
+
+function updateService() {
+  const service = fields.purpose.value;
+  serviceGroups.forEach(group => {
+    group.hidden = group.disabled = group.dataset.service !== service;
+  });
+  const pickup = fields.transfer.value === "pickup";
+  bookingForm.querySelector("[data-airport-label]").textContent = pickup ? "Pickup airport" : "Drop-off airport";
+  bookingForm.querySelector("[data-address-label]").textContent = pickup ? "Drop-off location" : "Pickup location";
+  bookingForm.querySelector("[data-flight-day]").textContent = pickup ? "Flight arrival date" : "Flight departure date";
+  bookingForm.querySelector("[data-flight-time]").textContent = pickup ? "Flight arrival time" : "Flight departure time";
+  bookingForm.querySelector("[data-name-label]").textContent = service === "corporate" ? "Contact person" : "Your name";
+  showField(fields.hours, fields.duration.value === "hourly");
+  showField(fields.rentalEnd, fields.duration.value === "multi");
+  showField(fields.end, fields.journey.value === "round");
+  if (service === "holiday") updatePackage();
+  else showField(vehicleSelect, true);
+  updateDates();
+}
+
+function setBookingStep(contact) {
+  tripStep.hidden = contact;
+  contactStep.hidden = contactStep.disabled = !contact;
+  bookingForm.querySelector("[data-step]").textContent = contact ? "Step 2 of 2" : "Step 1 of 2";
+  bookingHeading.textContent = contact ? "Contact details" : "Plan your trip";
+  bookingForm.querySelector("[data-service-name]").textContent = fields.purpose.selectedOptions[0].text;
+  nextButton.textContent = contact ? "Review request" : "Continue to contact details";
+  formStatus.textContent = contact ? "Send by WhatsApp or email after review." : "Review your request before sending it.";
+  bookingHeading.focus({preventScroll: true});
+  bookingForm.scrollIntoView({block: "start"});
+}
+
+function bookingSummary() {
+  const lines = [];
+  for (const control of bookingForm.querySelectorAll("input, select, textarea")) {
+    if (control.matches(":disabled")) continue;
+    const value = control.tagName === "SELECT" ? control.selectedOptions[0].label : control.value.trim();
+    if (!value) continue;
+    const label = control.labels[0].firstChild.textContent.trim().replace(" (optional)", "");
+    lines.push(`${label}: ${value}`);
+  }
+  if (fields.purpose.value === "holiday") {
+    const card = packageCards.get(fields.package.value);
+    if (card) lines.push("Trip length: " + card.querySelector(".tour-duration").textContent);
+    if (card?.dataset.vehicle === "Honda BR-V") lines.push("Vehicle: Honda BR-V");
+    if (card?.dataset.route === "neelum") lines.push("Transport only. Please confirm the final drop-off.");
+  }
+  lines.push("Please confirm availability and send a quote.");
+  return lines.join("\n");
+}
+
+function initBooking() {
+  for (const [id, card] of packageCards) {
+    const title = card.querySelector("h3").textContent;
+    fields.package.add(new Option(title, id));
+  }
+  bookingForm.querySelector("[data-models]").append(...vehicles.map(v => new Option(v.name, v.name)));
+  updateService();
+  nextButton.disabled = false;
+}
+
+bookingForm.addEventListener("change", event => {
+  if (event.target === fields.package && !fields.package.value) fields.holidayEnd.value = "";
+  if (event.target.tagName === "SELECT") updateService();
+});
+bookingForm.addEventListener("input", event => {
+  const control = event.target;
+  if (control.type === "date" || control.type === "time") updateDates();
+  if (control.required && ["text", "tel"].includes(control.type)) {
+    control.setCustomValidity(control.value && !control.value.trim() ? "Please enter a value." : "");
+  }
+});
+bookingForm.querySelector("[data-edit-trip]").addEventListener("click", () => setBookingStep(false));
+
+grid.addEventListener("click", event => {
   const link = event.target.closest("[data-book]");
   if (!link) return;
-
+  if (vehicleSelect.disabled) fields.purpose.value = "local";
+  updateService();
   vehicleSelect.value = link.dataset.book;
-  formStatus.textContent = `${link.dataset.book} selected. Add dates and city to complete the request.`;
+  setBookingStep(false);
+  formStatus.textContent = link.dataset.book + " selected. Choose the service you need.";
 });
 
-bookingForm.addEventListener("submit", (event) => {
+bookingForm.addEventListener("submit", event => {
   event.preventDefault();
-  const formData = new FormData(bookingForm);
-  const data = Object.fromEntries(formData.entries());
-  const summary = [
-    `Name: ${data.name}`, `Phone: ${data.phone}`, data.email && `Email: ${data.email}`,
-    `Vehicle: ${data.vehicle}`, `City: ${data.city}`,
-    `Pick-up: ${data.start}`, `Return: ${data.end}`, `Purpose: ${data.purpose}`,
-    data.notes && `Notes: ${data.notes}`, "Please confirm availability and send a quote."
-  ].filter(Boolean).join("\n");
-  const whatsappUrl = buildWhatsApp(summary);
-
+  if (contactStep.hidden) {
+    setBookingStep(true);
+    return;
+  }
+  const summary = bookingSummary();
   dialogContent.textContent = summary;
-  whatsappLink.href = whatsappUrl;
+  whatsappLink.href = buildWhatsApp(summary);
   mailLink.href = buildMailto(summary);
-  formStatus.textContent = "Send by WhatsApp or email after review.";
-
   if (typeof dialog.showModal === "function") {
     dialog.showModal();
+    dialog.scrollTop = 0;
   } else {
-    window.location.href = whatsappUrl;
+    window.location.href = whatsappLink.href;
   }
 });
 
+dialog.querySelector("[data-revise]").addEventListener("click", () => dialog.close());
 closeDialog.addEventListener("click", () => dialog.close());
 
 document.querySelector("[data-year]").textContent = new Date().getFullYear();
 
 observeRevealItems();
 setFleetCount();
-setDateMinimums();
 
 let slideIndex = 0;
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => {
@@ -311,7 +431,6 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(
   slides[slideIndex].classList.add("is-active");
 }, 5200);
 
-fillVehicleOptions();
 renderVehicles();
 
 // Both Skardu packages share the route but have separate vehicle enquiries.
@@ -350,6 +469,8 @@ const tourRoutes = {
     "Visit the Patriata chairlift. We’ll confirm your final drop-off when we prepare your quote."
   ]
 };
+
+initBooking();
 
 const tourDialog = document.querySelector("#tour-dialog");
 const tourPlan = document.querySelector("#tour-plan");
@@ -416,7 +537,7 @@ function loadTour(card) {
     : card.dataset.vehicle === "Honda BR-V"
       ? "This trip includes a Honda BR-V. Choose a hotel or ask us to suggest one."
       : "Choose your preferred hotel and vehicle, or let us suggest options for your group.";
-  tourFields.departure.min = startDateInput.min;
+  tourFields.departure.min = localDate();
   const options = card.dataset.vehicle === "Honda BR-V" ? [service] : cars;
   tourFields.transport.replaceChildren(...options.map(car => new Option(car, car)));
   if (service === "Honda BR-V") tourFields.transport.value = service;

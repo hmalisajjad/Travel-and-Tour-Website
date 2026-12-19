@@ -867,6 +867,7 @@ textarea {
   *,
   *::before,
   *::after {
+    animation-delay: 0s !important;
     animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
@@ -1309,4 +1310,54 @@ body:has(dialog[open]) { overflow: hidden; }
   .reviews-grid { grid-template-columns: 1fr; margin-top: 28px; }
   .reviews-grid figure { gap: 16px; }
   .site-nav.is-open { max-height: calc(100dvh - 100px); overflow-y: auto; }
+}
+
+/* Service-specific booking steps */
+.booking-card fieldset { border: 0; min-width: 0; margin: 0; padding: 0; }
+.booking-card [name="purpose"] {
+  border-color: var(--teal);
+  background: #edf7f6;
+  color: #104c50;
+  font-weight: 750;
+}
+.booking-card input, .booking-card select, .booking-card textarea {
+  font-weight: 500;
+  scroll-margin-block: 110px 24px;
+}
+.booking-card input[readonly] { color: #485e69; background: var(--soft); }
+.booking-card .form-head { margin-bottom: 14px; }
+.booking-card .eyebrow { margin-bottom: 6px; letter-spacing: .06em; }
+.booking-card .form-head h2:focus { outline: none; }
+.booking-card .btn { margin-top: 6px; }
+.booking-card .form-note { text-align: center; margin-top: 8px; font-size: .85rem; }
+.trip-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 12px; }
+.trip-grid .wide { grid-column: 1 / -1; }
+.trip-grid label { align-content: end; }
+.field-help { font-size: .85rem; color: var(--muted); margin: 0 0 12px; }
+.trip-recap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #edf7f6;
+  border-radius: var(--radius);
+  padding: 3px 12px;
+  margin-bottom: 16px;
+  color: var(--navy);
+}
+.trip-recap button { text-decoration: underline; text-underline-offset: 3px; }
+[data-dialog] .dialog-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+[data-dialog] .btn { padding-inline: 8px; font-size: .94rem; }
+@media (min-width: 981px) {
+  .hero-content { grid-template-columns: minmax(0, 1fr) 450px; align-items: start; }
+  .hero-copy { margin-top: 76px; }
+}
+@media (max-width: 480px) {
+  .trip-grid { column-gap: 8px; }
+  .trip-grid input, .trip-grid select { padding-inline: 7px; }
+  .booking-card input[type="date"], .booking-card input[type="time"] { appearance: none; }
+  [data-dialog] { padding: 22px 16px; }
+  [data-dialog] .dialog-actions { grid-template-columns: 1fr; }
+}
+@media (max-width: 359px) {
+  .trip-grid { grid-template-columns: minmax(0,1fr); }
 }
