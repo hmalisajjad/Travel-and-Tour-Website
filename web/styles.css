@@ -1257,11 +1257,17 @@ body:has(dialog[open]) { overflow: hidden; }
   letter-spacing: -.035em;
 }
 .reviews-heading .btn { gap: 10px; }
-.reviews-grid {
+.reviews-grid, .recommendations {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px clamp(24px, 5vw, 72px);
+  gap: 28px clamp(24px, 3.5vw, 48px);
+}
+.reviews-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   margin-top: 40px;
+}
+.recommendations {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 32px;
 }
 .reviews-grid figure {
   margin: 0;
@@ -1272,7 +1278,7 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 .reviews-grid blockquote {
   margin: 0 0 auto;
-  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+  font-size: clamp(1.12rem, 1.65vw, 1.35rem);
   line-height: 1.5;
 }
 .reviews-grid blockquote::before {
@@ -1305,9 +1311,13 @@ body:has(dialog[open]) { overflow: hidden; }
   border-top: 1px solid #ffffff38;
   padding-top: 24px;
 }
+@media (min-width: 761px) and (max-width: 1020px) {
+  .reviews-grid .review-person { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .reviews-grid .review-person > span { width: 46px; }
+}
 @media (max-width: 760px) {
   #reviews .section { padding-block: 104px 40px; }
-  .reviews-grid { grid-template-columns: 1fr; margin-top: 28px; }
+  .reviews-grid, .recommendations { grid-template-columns: 1fr; margin-top: 28px; }
   .reviews-grid figure { gap: 16px; }
   .site-nav.is-open { max-height: calc(100dvh - 100px); overflow-y: auto; }
 }
