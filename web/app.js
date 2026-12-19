@@ -443,7 +443,7 @@ grid.addEventListener("click", event => {
   setBookingStep(false);
   formStatus.textContent = available
     ? link.dataset.book + " selected. Choose the service you need."
-    : "This vehicle is unavailable for 3 or more large bags. We’ll recommend a larger vehicle.";
+    : "This vehicle is unavailable for 3 or more bags over 20 kg each. We’ll recommend a larger vehicle.";
 });
 
 bookingForm.addEventListener("submit", event => {

@@ -152,10 +152,10 @@
                     <label>Pickup time<input type="time" name="pickupTime" required></label>
                     <label>Passengers<input type="number" inputmode="numeric" name="airPassengers" min="1" value="1" required></label>
                     <label>Total bags<input type="number" inputmode="numeric" name="bags" min="0" placeholder="0 if none" required></label>
-                    <label class="wide" hidden>Large bags
+                    <label class="wide" hidden>Bags over 20 kg each
                       <input type="number" inputmode="numeric" name="largeBags" min="0" placeholder="0 if none" aria-describedby="bag-help" required disabled>
                     </label>
-                    <p class="field-help wide" id="bag-help" hidden>How many of those bags are large suitcases, such as a 30 kg suitcase?</p>
+                    <p class="field-help wide" id="bag-help" hidden>Count only bags weighing more than 20 kg each. Enter 0 if none do.</p>
                     <label class="wide">Flight number<input name="flight" placeholder="e.g. PK 301" autocapitalize="characters" required></label>
                     <label><span data-flight-day>Flight arrival date</span><input type="date" name="flightDate"></label>
                     <label><span data-flight-time>Flight arrival time</span><input type="time" name="flightTime"></label>
@@ -259,7 +259,7 @@
                 <option value="Islamabad"></option><option value="Rawalpindi"></option>
                 <option value="Lahore"></option><option value="Karachi"></option>
               </datalist>
-              <p class="field-help" id="vehicle-guidance" role="status" hidden>For 3 or more large bags, choose an SUV or van, or ask us to recommend a vehicle. We’ll confirm luggage space for your group.</p>
+              <p class="field-help" id="vehicle-guidance" role="status" hidden>For 3 or more bags over 20 kg each, choose an SUV or van, or ask us to recommend a vehicle. We’ll confirm luggage space for your group.</p>
               <label>Vehicle preference
                 <select name="vehicle" data-vehicle-select>
                   <option>Recommend me a vehicle</option>
@@ -630,6 +630,6 @@
       </form>
     </dialog>
 
-    <script src="app.js?v=airport-bags-1"></script>
+    <script src="app.js?v=airport-bags-2"></script>
   </body>
 </html>
