@@ -73,6 +73,7 @@ const vehicles = [
   },
   {
     name: "Mercedes S-Class",
+    bodyStyle: "sedan",
     category: "luxury",
     image: "images/Mercedes%20s%20classwebp.webp",
     seats: "4 seats",
@@ -81,6 +82,7 @@ const vehicles = [
   },
   {
     name: "BMW 7 Series",
+    bodyStyle: "sedan",
     category: "luxury",
     image: "images/bmw%207series.jpg",
     seats: "4 seats",
@@ -89,6 +91,7 @@ const vehicles = [
   },
   {
     name: "Audi A6",
+    bodyStyle: "sedan",
     category: "luxury",
     image: "images/audi%20a6%20a.jpg",
     seats: "4 seats",
@@ -315,6 +318,39 @@ function updatePackage() {
   if (fixedVehicle) hint.textContent += " This package includes a Honda BR-V.";
 }
 
+// Rebuild the groups so mobile pickers also omit unavailable vehicles.
+const categoryGroup = vehicleSelect.querySelector("optgroup");
+const categories = [...categoryGroup.children];
+const modelGroup = vehicleSelect.querySelector("[data-models]");
+const luggageNote = document.querySelector("#vehicle-guidance");
+const sedanBagLimit = 2;
+let sedansExcluded;
+
+function updateLuggage() {
+  const total = fields.bags.valueAsNumber;
+  const askSize = fields.purpose.value === "airport" && total > sedanBagLimit;
+  showField(fields.largeBags, askSize);
+  document.querySelector("#bag-help").hidden = !askSize;
+  fields.largeBags.max = askSize ? String(total) : "";
+  if (total <= sedanBagLimit) fields.largeBags.value = "";
+
+  const exclude = askSize && fields.largeBags.valueAsNumber > sedanBagLimit;
+  if (exclude === sedansExcluded) return;
+  sedansExcluded = exclude;
+  luggageNote.hidden = !exclude;
+  if (exclude) vehicleSelect.setAttribute("aria-describedby", luggageNote.id);
+  else vehicleSelect.removeAttribute("aria-describedby");
+  const previous = vehicleSelect.value;
+  categoryGroup.replaceChildren(...categories.filter(option =>
+    !exclude || !option.hasAttribute("data-includes-sedans")
+  ));
+  modelGroup.replaceChildren(...vehicles
+    .filter(v => !exclude || (v.bodyStyle || v.category) !== "sedan")
+    .map(v => new Option(v.name, v.name)));
+  vehicleSelect.value = previous;
+  if (vehicleSelect.selectedIndex < 0) vehicleSelect.selectedIndex = 0;
+}
+
 function updateService() {
   const service = fields.purpose.value;
   serviceGroups.forEach(group => {
@@ -331,12 +367,15 @@ function updateService() {
   showField(fields.end, fields.journey.value === "round");
   if (service === "holiday") updatePackage();
   else showField(vehicleSelect, true);
+  updateLuggage();
   updateDates();
 }
 
 function selectedServiceName() {
   return bookingForm.querySelector('input[name="purpose"]:checked').labels[0].textContent.trim();
 }
+
+const tripStatus = formStatus.textContent;
 
 function setBookingStep(contact) {
   tripStep.hidden = contact;
@@ -345,7 +384,7 @@ function setBookingStep(contact) {
   bookingHeading.textContent = contact ? "Contact details" : "Plan your trip";
   bookingForm.querySelector("[data-service-name]").textContent = selectedServiceName();
   nextButton.textContent = contact ? "Review request" : "Continue to contact details";
-  formStatus.textContent = contact ? "Send by WhatsApp or email after review." : "Review your request before sending it.";
+  formStatus.textContent = contact ? "Send by WhatsApp or email after review." : tripStatus;
   bookingHeading.focus({preventScroll: true});
   bookingForm.scrollIntoView({block: "start"});
 }
@@ -374,7 +413,6 @@ function initBooking() {
     const title = card.querySelector("h3").textContent;
     fields.package.add(new Option(title, id));
   }
-  bookingForm.querySelector("[data-models]").append(...vehicles.map(v => new Option(v.name, v.name)));
   updateService();
   nextButton.disabled = false;
 }
@@ -385,6 +423,8 @@ bookingForm.addEventListener("change", event => {
 });
 bookingForm.addEventListener("input", event => {
   const control = event.target;
+  if (contactStep.hidden && formStatus.textContent !== tripStatus) formStatus.textContent = tripStatus;
+  if (control === fields.bags || control === fields.largeBags) updateLuggage();
   if (control.type === "date" || control.type === "time") updateDates();
   if (control.required && ["text", "tel"].includes(control.type)) {
     control.setCustomValidity(control.value && !control.value.trim() ? "Please enter a value." : "");
@@ -398,8 +438,12 @@ grid.addEventListener("click", event => {
   if (vehicleSelect.disabled) fields.purpose.value = "local";
   updateService();
   vehicleSelect.value = link.dataset.book;
+  const available = vehicleSelect.selectedIndex >= 0;
+  if (!available) vehicleSelect.selectedIndex = 0;
   setBookingStep(false);
-  formStatus.textContent = link.dataset.book + " selected. Choose the service you need.";
+  formStatus.textContent = available
+    ? link.dataset.book + " selected. Choose the service you need."
+    : "This vehicle is unavailable for 3 or more large bags. We’ll recommend a larger vehicle.";
 });
 
 bookingForm.addEventListener("submit", event => {

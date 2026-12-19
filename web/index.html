@@ -151,12 +151,16 @@
                     <label>Pickup date<input type="date" name="pickupDate" required></label>
                     <label>Pickup time<input type="time" name="pickupTime" required></label>
                     <label>Passengers<input type="number" inputmode="numeric" name="airPassengers" min="1" value="1" required></label>
-                    <label>Bags<input type="number" inputmode="numeric" name="bags" min="0" placeholder="Optional"></label>
-                    <label class="wide">Flight number (optional)<input name="flight" placeholder="e.g. PK 301" autocapitalize="characters"></label>
+                    <label>Total bags<input type="number" inputmode="numeric" name="bags" min="0" placeholder="0 if none" required></label>
+                    <label class="wide" hidden>Large bags
+                      <input type="number" inputmode="numeric" name="largeBags" min="0" placeholder="0 if none" aria-describedby="bag-help" required disabled>
+                    </label>
+                    <p class="field-help wide" id="bag-help" hidden>How many of those bags are large suitcases, such as a 30 kg suitcase?</p>
+                    <label class="wide">Flight number<input name="flight" placeholder="e.g. PK 301" autocapitalize="characters" required></label>
                     <label><span data-flight-day>Flight arrival date</span><input type="date" name="flightDate"></label>
                     <label><span data-flight-time>Flight arrival time</span><input type="time" name="flightTime"></label>
                   </div>
-                  <p class="field-help">Use local airport time. Leave flight details blank if unknown.</p>
+                  <p class="field-help">Flight date and time are optional. Use local airport time.</p>
                   <datalist id="airports">
                     <option value="Islamabad International (ISB)"></option>
                     <option value="Allama Iqbal International, Lahore (LHE)"></option>
@@ -255,12 +259,13 @@
                 <option value="Islamabad"></option><option value="Rawalpindi"></option>
                 <option value="Lahore"></option><option value="Karachi"></option>
               </datalist>
+              <p class="field-help" id="vehicle-guidance" role="status" hidden>For 3 or more large bags, choose an SUV or van, or ask us to recommend a vehicle. We’ll confirm luggage space for your group.</p>
               <label>Vehicle preference
                 <select name="vehicle" data-vehicle-select>
                   <option>Recommend me a vehicle</option>
                   <optgroup label="Vehicle categories">
-                    <option>Sedan</option><option>SUV / 4×4</option>
-                    <option>Luxury car</option><option>Van or coaster</option>
+                    <option data-includes-sedans>Sedan</option><option>SUV / 4×4</option>
+                    <option data-includes-sedans>Luxury car</option><option>Van or coaster</option>
                   </optgroup>
                   <optgroup label="Specific vehicles" data-models></optgroup>
                 </select>
@@ -625,6 +630,6 @@
       </form>
     </dialog>
 
-    <script src="app.js?v=service-cards-1"></script>
+    <script src="app.js?v=airport-bags-1"></script>
   </body>
 </html>
