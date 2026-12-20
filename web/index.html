@@ -18,7 +18,7 @@
     <link rel="preload" as="image" href="images/logo-usman-tour-travel-192.png">
     <link rel="preload" as="image" href="images/corolla-x-web.webp">
     <link rel="preload" href="fonts/roboto-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="styles.css?v=launch-1">
+    <link rel="stylesheet" href="styles.css?v=terms-1">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -185,7 +185,7 @@
                       </select>
                     </label>
                     <label>Passengers<input type="number" inputmode="numeric" name="localPassengers" min="1" value="1" required></label>
-                    <label class="wide" hidden>Number of hours<input type="number" inputmode="numeric" name="hours" min="1" max="24" disabled required></label>
+                    <label class="wide" hidden>Number of hours<input type="number" inputmode="numeric" name="hours" aria-describedby="driver-hours-note" min="1" max="24" disabled required></label>
                     <label class="wide" hidden>Last rental date<input type="date" name="rentalEnd" disabled required></label>
                   </div>
                 </fieldset>
@@ -260,6 +260,7 @@
                 <option value="Islamabad"></option><option value="Rawalpindi"></option>
                 <option value="Lahore"></option><option value="Karachi"></option>
               </datalist>
+              <p class="field-help" id="driver-hours-note" role="status" hidden></p>
               <p class="field-help" id="urgent-trip" hidden>Need a ride in less than two hours? <a class="text-link" href="https://wa.me/923329271420?text=Hello%2C%20can%20you%20arrange%20an%20urgent%20pickup%3F" target="_blank" rel="noopener">Check availability on WhatsApp</a></p>
               <p class="field-help" id="vehicle-guidance" role="status" hidden></p>
               <p class="field-help" id="vehicle-change" role="status" hidden></p>
@@ -286,7 +287,7 @@
               <label>Additional instructions (optional)
                 <textarea name="notes" rows="2" maxlength="500" placeholder="Special requests, extra stops or luggage"></textarea>
               </label>
-              <p class="field-help contact-notice">We’ll use your details to respond to this request. <a class="text-link" href="privacy.html" target="_blank" rel="noopener">Privacy &amp; booking terms</a></p>
+              <p class="field-help contact-notice">We’ll use your details to respond to your enquiry. Please read the terms before booking. <a class="text-link" href="privacy.html" target="_blank" rel="noopener">Privacy &amp; booking terms</a></p>
             </fieldset>
             <button class="btn btn-primary btn-full" type="submit" data-next disabled>Continue to contact details</button>
             <p class="form-note" data-form-status role="status">Allow at least two hours for pickup. All times are in Pakistan time.</p>
@@ -560,10 +561,11 @@
       <section class="section faq" aria-labelledby="faq-title">
         <p class="eyebrow">Booking help</p>
         <h2 id="faq-title">Frequently asked questions</h2>
-        <details><summary>How do I confirm a booking?</summary><p>Choose your service, review your details and send the request by WhatsApp or email. Wait for the team to confirm the vehicle, arrangements and availability before travelling.</p></details>
-        <details><summary>What’s included in my quote?</summary><p>Tell us your route, dates, group size and preferences. Check the tour itinerary for inclusions. For a rental, ask us to confirm fuel, tolls, parking and overnight driver accommodation for your route.</p></details>
+        <details><summary>How do I confirm a booking?</summary><p>Choose your service, review your details and send the request by WhatsApp or email. We’ll confirm availability and send a quote. Full payment is due upon invoicing to confirm your booking. <a class="text-link" href="privacy.html#booking">Read the booking terms</a></p></details>
+        <details><summary>What’s included in my quote?</summary><p>Tell us your route, dates, group size and preferences. Check your itinerary for included meals and activities. Your rental quote specifies whether fuel and taxes are included. For outstation trips from Islamabad or Rawalpindi, you arrange accommodation for the driver.</p></details>
+        <details><summary>How many hours does the driver’s duty cover?</summary><p>The standard duty period is 12 hours. An hourly overtime charge applies after that. Ask us for the rate before booking.</p></details>
         <details><summary>Can I request an urgent airport pickup?</summary><p>Call or <a class="text-link" href="https://wa.me/923329271420">message us on WhatsApp</a> with your flight number, airport, pickup time in Pakistan and luggage details so we can check availability.</p></details>
-        <details><summary>What if my plans change?</summary><p>Contact us as soon as possible. Ask for the change and cancellation terms for your vehicle and hotel before confirming your trip.</p></details>
+        <details><summary>What if my plans change?</summary><p>Contact us as soon as possible. See our <a class="text-link" href="privacy.html#changes">cancellation and refund terms</a> for vehicle rentals, tours and hotel bookings.</p></details>
       </section>
 
       <section class="section contact-section" id="contact" data-reveal>
@@ -623,6 +625,7 @@
       <button class="dialog-close" type="button" aria-label="Close" data-dialog-close>&times;</button>
       <h2>Review your request</h2>
       <p data-dialog-content></p>
+      <p class="terms-note">This is an enquiry. If you book, full payment is due upon invoicing. <a class="terms-link" href="privacy.html" target="_blank" rel="noopener">Read the booking terms</a></p>
       <p class="field-help" id="long-message" hidden>This request is too long for a prefilled message. Copy it and paste it into WhatsApp or your email app.</p>
       <button type="button" class="view-plan" id="copy-request" hidden>Copy request</button>
       <div class="dialog-actions">
@@ -645,7 +648,7 @@
           <p id="tour-inclusions"></p>
           <h3>Day by day</h3>
           <ol id="tour-days"></ol>
-          <p class="tour-note">Mountain routes depend on weather and road access. We’ll confirm the route and availability for your dates.</p>
+          <p class="tour-note">Mountain routes depend on weather and road access. We’ll confirm the route and availability for your dates. <a class="terms-link" href="privacy.html#tours" target="_blank" rel="noopener">Tour terms and cancellations</a></p>
         </div>
         <div class="plan-footer">
           <button type="button" class="btn btn-primary btn-full" data-panel="quote">Get a quote</button>
@@ -660,7 +663,7 @@
         <p class="field-help" id="tour-guidance" role="status" hidden></p>
         <label>Vehicle preference<select name="transport"></select></label>
         <label id="hotel-field">Hotel preference<select name="hotel"></select></label>
-        <p class="tour-note">All fields are optional. Review your message in WhatsApp before sending.</p>
+        <p class="terms-note">All fields are optional. Review your message before sending. <a class="terms-link" href="privacy.html#tours" target="_blank" rel="noopener">Tour terms and cancellations</a></p>
         <button class="btn btn-primary btn-full" type="submit">Get a quote on WhatsApp</button>
         <div class="quote-links">
           <button type="button" class="view-plan" data-panel="plan">View itinerary</button>
@@ -684,6 +687,6 @@
         <div class="vehicle-actions"><a class="btn btn-primary" href="#booking" data-book>Book this vehicle</a></div>
       </article>
     </template>
-    <script src="app.js?v=launch-1"></script>
+    <script src="app.js?v=terms-1"></script>
   </body>
 </html>

@@ -1616,6 +1616,33 @@ body:has(dialog[open]) { overflow: hidden; }
 .policy-page main { padding-block: 48px; }
 .policy-page .eyebrow, .policy-page p a { color: var(--teal); }
 .policy-page p a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: underline; }
-.policy-page h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); text-wrap: initial; }
+.policy-page h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); text-wrap: balance; }
 .policy-page h2 { font-size: 1.4rem; margin-top: 32px; }
 .policy-page main p { line-height: 1.75; }
+
+/* Rental terms and links in both enquiry forms */
+.policy-links { display: flex; gap: 4px 20px; flex-wrap: wrap; }
+.policy-links a, .terms-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--teal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+.policy-page section { border-top: 1px solid var(--line); margin-top: 22px; }
+.policy-page section[id], .policy-page #booking { scroll-margin-top: 16px; }
+.policy-page section h2 { color: var(--navy); font-size: 1.65rem; line-height: 1.2; margin-top: 26px; }
+.policy-page h3 { margin: 22px 0 0; line-height: 1.35; }
+.policy-page h3 + p { margin-top: 6px; }
+.policy-page ul { padding-left: 22px; }
+.policy-page li { line-height: 1.65; margin: 10px 0; }
+.policy-page li::marker { color: var(--teal); }
+.policy-highlight { padding: 18px 20px; background: #edf7f6; border-left: 4px solid var(--teal); border-radius: 6px; }
+.policy-highlight h3 { color: #104c50; margin-top: 0; }
+.policy-highlight p { margin-bottom: 0; }
+.policy-page section:target h2 { color: var(--teal); }
+.booking-dialog .terms-note { margin: 12px 0; padding: 10px 14px; border-radius: var(--radius); color: var(--ink); background: var(--soft); font-size: .94rem; }
+.booking-dialog .terms-note a { display: flex; width: fit-content; }
+#driver-hours-note { grid-column: 1 / -1; }

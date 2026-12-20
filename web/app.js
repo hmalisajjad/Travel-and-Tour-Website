@@ -420,6 +420,16 @@ function updateVehicles() {
   else vehicleSelect.removeAttribute("aria-describedby");
 }
 
+function updateDriverHours() {
+  const hourly = fields.purpose.value === "local" && fields.duration.value === "hourly";
+  const hours = fields.hours.valueAsNumber;
+  const overtime = hourly && hours > 12 && hours <= 24 && Number.isInteger(hours) ? hours - 12 : 0;
+  notice(document.getElementById("driver-hours-note"), overtime
+    ? "Your request includes " + overtime + (overtime === 1 ? " hour" : " hours") +
+      " beyond the driver’s 12-hour duty period. An hourly overtime charge applies. Ask us for the rate before booking."
+    : "");
+}
+
 function updateService() {
   const service = fields.purpose.value;
   serviceGroups.forEach(group => {
@@ -432,6 +442,7 @@ function updateService() {
   bookingForm.querySelector("[data-flight-time]").textContent = pickup ? "Flight arrival time" : "Flight departure time";
   bookingForm.querySelector("[data-name-label]").textContent = service === "corporate" ? "Contact person" : "Your name";
   showField(fields.hours, fields.duration.value === "hourly");
+  updateDriverHours();
   showField(fields.rentalEnd, fields.duration.value === "multi");
   showField(fields.end, fields.journey.value === "round");
   if (service === "holiday") updatePackage();
@@ -500,6 +511,7 @@ bookingForm.addEventListener("change", event => {
 });
 bookingForm.addEventListener("input", event => {
   const control = event.target;
+  if (control === fields.hours) updateDriverHours();
   if (contactStep.hidden && formStatus.textContent !== tripStatus) formStatus.textContent = tripStatus;
   if (control.type === "number") {
     if (control === fields.count && vehicleSelect.value === twoSedans && Number(control.value) !== 2) {
