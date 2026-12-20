@@ -28,10 +28,19 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload web folder
+      - name: Stage public website files only
+        run: |
+          mkdir -p public/images
+          cp web/{index.html,privacy.html,sitemap.xml,styles.css,app.js} public/
+          cp -r web/fonts public/
+          for image in $(grep -hoE 'images/[a-zA-Z0-9._-]+[.](webp|png)' web/index.html web/app.js web/privacy.html | sort -u); do
+            cp "web/$image" public/images/
+          done
+
+      - name: Upload public website
         uses: actions/upload-pages-artifact@v3
         with:
-          path: web
+          path: public
 
       - name: Deploy to GitHub Pages
         id: deployment

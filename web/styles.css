@@ -1480,7 +1480,7 @@ body:has(dialog[open]) { overflow: hidden; }
     color: #104c50;
   }
   .booking-card .form-head, .booking-card .service-picker { order: -2; }
-  .booking-card [data-package-note] { order: -1; }
+  .booking-card [data-package-note], #urgent-trip, #vehicle-guidance, #vehicle-change { order: -1; }
 }
 @media (min-width: 761px) and (max-width: 980px) {
   .service-options label { padding: 8px; gap: 6px; }
@@ -1506,7 +1506,7 @@ body:has(dialog[open]) { overflow: hidden; }
   #bag-help { align-self: center; }
 
   /* Share the final row when the service needs all four preceding columns. */
-  .booking-card:has([data-service="corporate"]:enabled, [data-service="airport"]:enabled,
+  .booking-card:has([data-service="airport"]:enabled,
     [data-service="local"]:enabled .wide:not([hidden]), [name="end"]:enabled,
     [data-service="holiday"]:enabled [name="hotel"]:disabled, .vehicle-field[hidden]) {
     --finish-span: 2;
@@ -1528,3 +1528,94 @@ body:has(dialog[open]) { overflow: hidden; }
 @media (max-width: 359px) {
   .trip-grid { grid-template-columns: minmax(0,1fr); }
 }
+
+/* Booking guidance, accessible controls and mobile lists */
+.booking-card #vehicle-change, #urgent-trip, #tour-guidance {
+  padding: 10px 12px;
+  color: #703b06;
+  background: #fff4d6;
+  border-radius: var(--radius);
+}
+.contact-notice { grid-column: 1 / -1; }
+.contact-notice .text-link, #urgent-trip .text-link { display: inline-flex; align-items: center; min-height: 44px; }
+.booking-card:has([data-service="corporate"]:enabled) label:has([name="businessPassengers"]) { grid-column: 1 / -1; }
+@media (min-width: 981px) {
+  .booking-card:has([data-service="corporate"]:enabled) label:has([name="businessPassengers"]) { grid-column: auto; }
+  [data-service="corporate"] label:has([name="count"]) { grid-column: span 2; }
+}
+.vehicle-meta span { font-size: .875rem; }
+.tour-type, .vehicle-tag, .eyebrow, .contact-cards span { font-size: .8125rem; }
+.site-nav a, .dialog-close, .filter-btn, .footer-social { min-height: 44px; }
+.dialog-close { width: 44px; }
+.tour-credits a, .tour-help a:last-child, .quote-links .text-link, .service-card a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.tour-credits summary { min-height: 44px; padding-block: 11px; }
+.tour-credits li { overflow-wrap: anywhere; }
+.tour-credits a { max-width: 100%; }
+.expand-list { display: none; }
+.service-card h3 { margin: 18px 18px 0; }
+.service-card button { padding: 0; border: 0; color: var(--ink); background: transparent; text-align: left; opacity: 1; }
+.service-card .service-content img { margin-bottom: 14px; }
+.faq { padding-block: 32px; max-width: 920px; }
+.faq h2 { margin-bottom: 24px; font-size: clamp(1.9rem, 3.5vw, 2.5rem); }
+.faq details { border-top: 1px solid var(--line); }
+.faq summary { cursor: pointer; font-weight: 600; padding-block: 16px; }
+.faq p { margin: 0 0 20px; color: var(--muted); }
+.faq a { display: inline-flex; min-height: 44px; align-items: center; }
+@media (max-width: 760px) {
+  .tour-shortcut { display: inline-flex; min-height: 44px; align-items: center; }
+  .booking-card .form-head { display: flow-root; }
+  .expand-list {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: var(--radius);
+    border: 1px solid currentColor;
+    background: transparent;
+    color: var(--teal);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .expand-list::after, .service-card button::after { content: "+"; font-size: 1.35rem; line-height: 1; }
+  .expand-list[aria-expanded="true"]::after, .service-card button[aria-expanded="true"]::after { content: "−"; }
+  #reviews .expand-list { color: white; }
+  .condensed .vehicle-card:nth-child(n+5), .condensed .tour-grid > :nth-child(n+4),
+  .condensed .reviews-grid figure:nth-child(n+3), .condensed .recommendations, .condensed .about-panel { display: none; }
+  .tour-card, .vehicle-card, .reviews-grid figure, #about { scroll-margin-top: 104px; }
+  .service-card { display: block; padding: 0; }
+  .service-card h3 { margin: 0; }
+  .service-card button { display: flex; padding: 16px; width: 100%; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; }
+  .service-card button::after { color: var(--teal); }
+  .service-content { padding-bottom: 16px; }
+  .service-grid { gap: 10px; }
+  .vehicle-card img { height: 185px; }
+  .vehicle-body { padding: 14px; }
+  .vehicle-meta { margin: 12px 0 0; }
+  .vehicle-meta li { padding: 6px 10px; }
+  .vehicle-meta li:first-child { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+  .vehicle-actions { padding: 0 14px 14px; }
+  .vehicle-top { flex-wrap: wrap; gap: 6px; }
+  .vehicle-top h3 { font-size: 1.12rem; }
+  .about-section { gap: 20px; }
+  .form-head h2 { font-size: 1.4rem; }
+  .tour-top { padding-right: 62px; }
+  .booking-dialog > h2 { margin-right: 40px; }
+}
+
+.policy-page header { background: var(--navy); color: white; }
+.policy-wrap { max-width: 780px; padding: 18px 22px; margin: auto; }
+.policy-page header .policy-wrap, .policy-page header a { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; min-height: 44px; }
+.policy-page header .policy-wrap { justify-content: space-between; font-weight: 600; }
+.policy-page main { padding-block: 48px; }
+.policy-page .eyebrow, .policy-page p a { color: var(--teal); }
+.policy-page p a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: underline; }
+.policy-page h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); text-wrap: initial; }
+.policy-page h2 { font-size: 1.4rem; margin-top: 32px; }
+.policy-page main p { line-height: 1.75; }

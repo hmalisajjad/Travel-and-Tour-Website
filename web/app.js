@@ -2,24 +2,24 @@ const vehicles = [
   {
     name: "Honda Civic",
     category: "sedan",
-    image: "images/Honda%20Civic.jpg",
-    seats: "4 seats",
+    image: "images/honda-civic-web.webp",
+    capacity: 5,
     local: "Premium quote",
     outstation: "Route quote"
   },
   {
     name: "Toyota Yaris ATIV X",
     category: "sedan",
-    image: "images/Toyota%20Yaris.jpg",
-    seats: "4 seats",
+    image: "images/toyota-yaris-web.webp",
+    capacity: 5,
     local: "Economy quote",
     outstation: "Route quote"
   },
   {
     name: "Toyota Corolla X Grande",
     category: "sedan",
-    image: "images/Corolla-X.jpg",
-    seats: "4 seats",
+    image: "images/corolla-x-web.webp",
+    capacity: 5,
     local: "Premium quote",
     outstation: "Route quote"
   },
@@ -27,47 +27,47 @@ const vehicles = [
     name: "Honda City",
     category: "sedan",
     image: "images/honda-cityview-631486.webp",
-    seats: "4 seats",
+    capacity: 5,
     local: "Economy quote",
     outstation: "Route quote"
   },
   {
     name: "Toyota Revo Rocco",
     category: "suv",
-    image: "images/revos.jpg",
-    seats: "4 seats",
+    image: "images/revos-web.webp",
+    capacity: 5,
     local: "4x4 quote",
     outstation: "Tour quote"
   },
   {
     name: "Honda BR-V",
     category: "suv",
-    image: "images/brvs.jpg",
-    seats: "6-7 seats",
+    image: "images/brvs-web.webp",
+    capacity: 7,
     local: "Family quote",
     outstation: "Route quote"
   },
   {
     name: "Toyota Fortuner Legender",
     category: "suv",
-    image: "images/fortuner-legender-jpg.jpg",
-    seats: "6-7 seats",
+    image: "images/fortuner-legender-jpg-web.webp",
+    capacity: 7,
     local: "SUV quote",
     outstation: "Tour quote"
   },
   {
     name: "Toyota Land Cruiser 300",
     category: "suv",
-    image: "images/LC-300.jpg",
-    seats: "6 seats",
+    image: "images/lc-300-web.webp",
+    capacity: 7,
     local: "Executive quote",
     outstation: "Protocol quote"
   },
   {
     name: "Toyota Land Cruiser Prado",
     category: "luxury",
-    image: "images/Toyota%20Prado%202019%20model.jpg",
-    seats: "6-7 seats",
+    image: "images/toyota-prado-2019-model-web.webp",
+    capacity: 7,
     local: "Executive quote",
     outstation: "Tour quote"
   },
@@ -75,8 +75,8 @@ const vehicles = [
     name: "Mercedes S-Class",
     bodyStyle: "sedan",
     category: "luxury",
-    image: "images/Mercedes%20s%20classwebp.webp",
-    seats: "4 seats",
+    image: "images/mercedes-s-classwebp-web.webp",
+    capacity: 5,
     local: "VIP quote",
     outstation: "Protocol quote"
   },
@@ -84,8 +84,8 @@ const vehicles = [
     name: "BMW 7 Series",
     bodyStyle: "sedan",
     category: "luxury",
-    image: "images/bmw%207series.jpg",
-    seats: "4 seats",
+    image: "images/bmw-7series-web.webp",
+    capacity: 5,
     local: "VIP quote",
     outstation: "Protocol quote"
   },
@@ -93,32 +93,32 @@ const vehicles = [
     name: "Audi A6",
     bodyStyle: "sedan",
     category: "luxury",
-    image: "images/audi%20a6%20a.jpg",
-    seats: "4 seats",
+    image: "images/audi-a6-a-web.webp",
+    capacity: 5,
     local: "Executive quote",
     outstation: "Protocol quote"
   },
   {
     name: "Mercedes G-Wagon",
     category: "luxury",
-    image: "images/G-Wagon.jpg",
-    seats: "4 seats",
+    image: "images/g-wagon-web.webp",
+    capacity: 5,
     local: "VIP quote",
     outstation: "Protocol quote"
   },
   {
     name: "Toyota Hiace Deluxe",
     category: "van",
-    image: "images/grandcabin.jpg",
-    seats: "10-14 seats",
+    image: "images/grandcabin-web.webp",
+    capacity: 12,
     local: "Group quote",
     outstation: "Tour quote"
   },
   {
     name: "Toyota Coaster / Grand Cabin",
     category: "van",
-    image: "images/Toyota%20Coaster.jpg",
-    seats: "20+ seats",
+    image: "images/toyota-coaster-web.webp",
+    capacity: 20,
     local: "Group quote",
     outstation: "Tour quote"
   }
@@ -140,7 +140,13 @@ const whatsappLink = document.querySelector("[data-whatsapp-link]");
 const closeDialog = document.querySelector("[data-dialog-close]");
 const slides = [...document.querySelectorAll(".hero-slide")];
 const whatsappNumber = "923329271420";
-const bookingEmail = "alisajjad251992@gmail.com";
+// Reduce simple address harvesting while retaining the user's email app.
+function emailAddress() {
+  return ["alisajjad251992", ["gmail", "com"].join(".")].join("@");
+}
+document.querySelector("[data-email-contact]").addEventListener("click", event => {
+  event.currentTarget.href = "mailto:" + emailAddress();
+});
 
 function formatCategory(category) {
   return category.charAt(0).toUpperCase() + category.slice(1);
@@ -149,27 +155,31 @@ function formatCategory(category) {
 function renderVehicles(category = "all") {
   if (!grid) return;
 
-  const filtered = category === "all" ? vehicles : vehicles.filter((vehicle) => vehicle.category === category);
+  const filtered = category === "all" ? [...vehicles] : vehicles.filter((vehicle) => vehicle.category === category);
 
-  grid.innerHTML = filtered.map((vehicle) => `
-    <article class="vehicle-card" data-reveal>
-      <img src="${vehicle.image}" alt="${vehicle.name}" loading="lazy" decoding="async">
-      <div class="vehicle-body">
-        <div class="vehicle-top">
-          <h3>${vehicle.name}</h3>
-          <span class="vehicle-tag">${formatCategory(vehicle.category)}</span>
-        </div>
-        <ul class="vehicle-meta">
-          <li><span>Capacity</span><strong>${vehicle.seats}</strong></li>
-          <li><span>Local use</span><strong>${vehicle.local}</strong></li>
-          <li><span>Tour / route</span><strong>${vehicle.outstation}</strong></li>
-        </ul>
-      </div>
-      <div class="vehicle-actions">
-        <a class="btn btn-primary" href="#booking" data-book="${vehicle.name}">Book this vehicle</a>
-      </div>
-    </article>
-  `).join("");
+  // Show different vehicle sizes in the compact fleet preview.
+  if (category === "all") {
+    const featured = ["Honda Civic", "Honda BR-V", "Toyota Hiace Deluxe", "Toyota Coaster / Grand Cabin"];
+    filtered.sort((a, b) => Number(featured.includes(b.name)) - Number(featured.includes(a.name)));
+  }
+  const template = document.getElementById("vehicle-template");
+  grid.replaceChildren(...filtered.map(vehicle => {
+    const card = template.content.firstElementChild.cloneNode(true);
+    const photo = card.querySelector("img");
+    photo.src = vehicle.image;
+    photo.alt = vehicle.name;
+    card.querySelector("h3").textContent = vehicle.name;
+    card.querySelector(".vehicle-tag").textContent = formatCategory(vehicle.category);
+    card.querySelector("[data-capacity]").textContent = vehicle.capacity === 20 ? "13+ · Confirm group size" : "Up to " + vehicle.capacity + " · Confirm seats";
+    card.querySelector("[data-local]").textContent = vehicle.local;
+    card.querySelector("[data-route]").textContent = vehicle.outstation;
+    card.querySelector("[data-book]").dataset.book = vehicle.name;
+    return card;
+  }));
+  filterBar.querySelectorAll("[data-filter]").forEach(button => {
+    button.setAttribute("aria-pressed", String(button.dataset.filter === category));
+  });
+  setFleetExpansion(filtered.length, category);
   observeRevealItems(grid.querySelectorAll("[data-reveal]"));
 }
 
@@ -191,7 +201,7 @@ function buildWhatsApp(summary) {
 function buildMailto(summary) {
   const subject = encodeURIComponent("Usman Tour and Travels booking request");
   const body = encodeURIComponent(summary);
-  return `mailto:${bookingEmail}?subject=${subject}&body=${body}`;
+  return `mailto:${emailAddress()}?subject=${subject}&body=${body}`;
 }
 
 function observeRevealItems(items = document.querySelectorAll("[data-reveal]")) {
@@ -252,10 +262,14 @@ const nextButton = bookingForm.querySelector("[data-next]");
 const serviceGroups = bookingForm.querySelectorAll("[data-service]");
 const packageCards = new Map([...document.querySelectorAll(".tour-card")].map(card => [card.id, card]));
 
-function localDate() {
-  const now = new Date();
-  now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
-  return now.toISOString().slice(0, 10);
+// Travellers can book from abroad. Every service uses the same Pakistan clock.
+const pakistanClock = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Asia/Karachi", year: "numeric", month: "2-digit", day: "2-digit",
+  hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+});
+function pakistanNow(offsetMinutes = 0) {
+  const part = Object.fromEntries(pakistanClock.formatToParts(new Date(Date.now() + offsetMinutes * 60000)).map(({type,value}) => [type,value]));
+  return {date: part.year + "-" + part.month + "-" + part.day, time: part.hour + ":" + part.minute};
 }
 
 function addDays(date, days) {
@@ -270,7 +284,19 @@ function showField(control, show) {
 }
 
 function updateDates() {
-  const today = localDate();
+  const {date: today} = pakistanNow();
+  const earliest = pakistanNow(120);
+  let urgent = false;
+  for (const [day, clock] of [[fields.start, fields.localTime], [fields.departure, fields.departureTime],
+    [fields.pickupDate, fields.pickupTime], [fields.businessStart, fields.businessTime]]) {
+    const tooSoon = day.value && (day.value < earliest.date ||
+      (day.value === earliest.date && clock.value && clock.value < earliest.time));
+    if (tooSoon && !day.matches(":disabled")) urgent = true;
+    const message = "Allow two hours’ notice. Earliest pickup is " + earliest.date + " at " + earliest.time + " Pakistan time. For urgent travel, use WhatsApp.";
+    clock.setCustomValidity(tooSoon && clock.value ? message : "");
+    day.setCustomValidity(tooSoon && !clock.value ? message : "");
+  }
+  document.getElementById("urgent-trip").hidden = !urgent;
   bookingForm.querySelectorAll('input[type="date"]').forEach(input => input.min = today);
   fields.end.min = fields.departure.value || today;
   fields.rentalEnd.min = fields.start.value ? addDays(fields.start.value, 1) : today;
@@ -313,42 +339,85 @@ function updatePackage() {
   hint.textContent = !card ? "" : duration + (transportOnly
     ? " · Transport only. We’ll confirm your drop-off with your quote."
     : " · Return date calculated from departure.");
-  const fixedVehicle = card?.dataset.vehicle === "Honda BR-V";
-  showField(vehicleSelect, !fixedVehicle);
-  if (fixedVehicle) hint.textContent += " This package includes a Honda BR-V.";
+  if (card?.dataset.vehicle === "Honda BR-V") hint.textContent += " This package uses the Honda BR-V.";
 }
 
-// Rebuild the groups so mobile pickers also omit unavailable vehicles.
+// Match both quote forms to the same passenger and luggage rules.
 const categoryGroup = vehicleSelect.querySelector("optgroup");
 const categories = [...categoryGroup.children];
 const modelGroup = vehicleSelect.querySelector("[data-models]");
-const luggageNote = document.querySelector("#vehicle-guidance");
-const sedanBagLimit = 2;
-let sedansExcluded;
-
-function updateLuggage() {
+const guidance = document.getElementById("vehicle-guidance");
+const changed = document.getElementById("vehicle-change");
+const brvCapacity = vehicles.find(v => v.name === "Honda BR-V").capacity;
+const maximumCapacity = Math.max(...vehicles.map(v => v.capacity));
+const twoSedans = "Two sedans";
+function allowPair(total, heavy = false) {
+  return total >= 5 && total <= 9 && !heavy;
+}
+const groupRequest = "Arrange multiple vehicles for my group";
+const counts = {
+  airport: fields.airPassengers, local: fields.localPassengers,
+  outstation: fields.roadPassengers, corporate: fields.businessPassengers
+};
+function passengersPerVehicle() {
+  const service = fields.purpose.value;
+  if (service === "holiday") return Number(fields.adults.value) + Number(fields.children.value);
+  const number = service === "corporate" ? Math.max(1, Number(fields.count.value)) : 1;
+  return Math.ceil(Number(counts[service].value) / number);
+}
+function suitableCategories(passengers, heavy) {
+  const models = vehicles.filter(v => v.capacity >= passengers && !(heavy && (v.bodyStyle || v.category) === "sedan"));
+  const types = new Set(models.map(v => v.category));
+  const names = {"Sedan":"sedan", "SUV / 4×4":"suv", "Luxury car":"luxury", "Van or coaster":"van"};
+  return {models, eligible: name => types.has(names[name]) && !(heavy && name === "Luxury car")};
+}
+function notice(element, message) {
+  element.textContent = message;
+  element.hidden = !message;
+}
+function explainChange(previous) {
+  notice(changed, "Your previous choice, “" + previous + "”, no longer fits this request. " +
+    "We selected “" + vehicleSelect.value + "” instead. You can choose another available option.");
+}
+function updateVehicles() {
   const total = fields.bags.valueAsNumber;
-  const askSize = fields.purpose.value === "airport" && total > sedanBagLimit;
+  const askSize = fields.purpose.value === "airport" && total > 2;
   showField(fields.largeBags, askSize);
-  document.querySelector("#bag-help").hidden = !askSize;
+  document.getElementById("bag-help").hidden = !askSize;
   fields.largeBags.max = askSize ? String(total) : "";
-  if (total <= sedanBagLimit) fields.largeBags.value = "";
-
-  const exclude = askSize && fields.largeBags.valueAsNumber > sedanBagLimit;
-  if (exclude === sedansExcluded) return;
-  sedansExcluded = exclude;
-  luggageNote.hidden = !exclude;
-  if (exclude) vehicleSelect.setAttribute("aria-describedby", luggageNote.id);
-  else vehicleSelect.removeAttribute("aria-describedby");
+  if (total <= 2) fields.largeBags.value = "";
+  const heavy = askSize && fields.largeBags.valueAsNumber > 2;
+  if (fields.purpose.value === "corporate" && vehicleSelect.value === twoSedans) fields.count.value = "2";
+  const size = passengersPerVehicle();
+  const fixed = fields.purpose.value === "holiday" &&
+    packageCards.get(fields.package.value)?.dataset.vehicle === "Honda BR-V";
+  const multiple = size > (fixed ? brvCapacity : maximumCapacity);
+  const {models, eligible} = suitableCategories(size, heavy);
   const previous = vehicleSelect.value;
-  categoryGroup.replaceChildren(...categories.filter(option =>
-    !exclude || !option.hasAttribute("data-includes-sedans")
-  ));
-  modelGroup.replaceChildren(...vehicles
-    .filter(v => !exclude || (v.bodyStyle || v.category) !== "sedan")
-    .map(v => new Option(v.name, v.name)));
+  showField(vehicleSelect, !fixed);
+  vehicleSelect.options[0].textContent = multiple ? groupRequest : "Recommend me a vehicle";
+  const corporate = fields.purpose.value === "corporate";
+  const pairAllowed = allowPair(corporate ? Number(fields.businessPassengers.value) : size, heavy);
+  const choices = categories.filter(option => eligible(option.value));
+  if (size >= 13 && !multiple) choices.splice(0, choices.length, new Option("Coaster", "Coaster"));
+  if (pairAllowed) choices.push(new Option(twoSedans, twoSedans));
+  categoryGroup.replaceChildren(...choices);
+  modelGroup.replaceChildren(...models.map(v => new Option(v.name, v.name)));
   vehicleSelect.value = previous;
   if (vehicleSelect.selectedIndex < 0) vehicleSelect.selectedIndex = 0;
+  if (previous !== vehicleSelect.value && !fixed && ![groupRequest, "Recommend me a vehicle"].includes(previous)) {
+    explainChange(previous);
+  }
+  const hints = [];
+  if (pairAllowed && !fixed) hints.push("You can also split your group between two sedans.");
+  if (size === 5 || size === 7) hints.push("We’ll confirm enough belted passenger seats in the specific vehicle, in addition to the driver.");
+  if (multiple) hints.push("Your group needs more vehicles. We’ll confirm a suitable arrangement with your quote.");
+  else if (size >= 13 && !fixed) hints.push("For this group size we recommend a Coaster.");
+  else if (size > 5 && !fixed && !pairAllowed) hints.push("Showing options for at least " + size + " passengers per vehicle.");
+  if (heavy) hints.push("Sedans are excluded for 3 or more bags over 20 kg each. We’ll confirm luggage space.");
+  notice(guidance, hints.join(" "));
+  if (hints.length) vehicleSelect.setAttribute("aria-describedby", guidance.id);
+  else vehicleSelect.removeAttribute("aria-describedby");
 }
 
 function updateService() {
@@ -366,8 +435,7 @@ function updateService() {
   showField(fields.rentalEnd, fields.duration.value === "multi");
   showField(fields.end, fields.journey.value === "round");
   if (service === "holiday") updatePackage();
-  else showField(vehicleSelect, true);
-  updateLuggage();
+  updateVehicles();
   updateDates();
 }
 
@@ -401,7 +469,10 @@ function bookingSummary() {
   if (fields.purpose.value === "holiday") {
     const card = packageCards.get(fields.package.value);
     if (card) lines.push("Trip length: " + card.querySelector(".tour-duration").textContent);
-    if (card?.dataset.vehicle === "Honda BR-V") lines.push("Vehicle: Honda BR-V");
+    if (card?.dataset.vehicle === "Honda BR-V") {
+      lines.push("Vehicle: Honda BR-V");
+      if (passengersPerVehicle() > brvCapacity) lines.push(groupRequest);
+    }
     if (card?.dataset.route === "neelum") lines.push("Transport only. Please confirm the final drop-off.");
   }
   lines.push("Please confirm availability and send a quote.");
@@ -414,19 +485,33 @@ function initBooking() {
     fields.package.add(new Option(title, id));
   }
   updateService();
+  // Refresh time-sensitive constraints before native validation on every step.
+  bookingForm.noValidate = true;
   nextButton.disabled = false;
 }
 
 bookingForm.addEventListener("change", event => {
+  if ([fields.vehicle, fields.package].includes(event.target) || event.target.name === "purpose") notice(changed, "");
+  if (event.target === fields.vehicle && vehicleSelect.value === twoSedans && fields.purpose.value === "corporate") {
+    fields.count.value = "2";
+  }
   if (event.target === fields.package && !fields.package.value) fields.holidayEnd.value = "";
   if (event.target.matches('select, input[name="purpose"]')) updateService();
 });
 bookingForm.addEventListener("input", event => {
   const control = event.target;
   if (contactStep.hidden && formStatus.textContent !== tripStatus) formStatus.textContent = tripStatus;
-  if (control === fields.bags || control === fields.largeBags) updateLuggage();
+  if (control.type === "number") {
+    if (control === fields.count && vehicleSelect.value === twoSedans && Number(control.value) !== 2) {
+      vehicleSelect.selectedIndex = 0;
+      notice(changed, "The two-sedan option requires two vehicles. Please choose a new vehicle preference.");
+    }
+    updateVehicles();
+  }
   if (control.type === "date" || control.type === "time") updateDates();
-  if (control.required && ["text", "tel"].includes(control.type)) {
+  if (control === fields.flight) {
+    control.setCustomValidity(control.validity.patternMismatch ? "Enter the airline code and flight number, such as PK 301 or 9P 850." : "");
+  } else if (control.required && ["text", "tel"].includes(control.type)) {
     control.setCustomValidity(control.value && !control.value.trim() ? "Please enter a value." : "");
   }
 });
@@ -437,25 +522,59 @@ grid.addEventListener("click", event => {
   if (!link) return;
   if (vehicleSelect.disabled) fields.purpose.value = "local";
   updateService();
+  notice(changed, "");
   vehicleSelect.value = link.dataset.book;
   const available = vehicleSelect.selectedIndex >= 0;
-  if (!available) vehicleSelect.selectedIndex = 0;
+  if (!available) {
+    vehicleSelect.selectedIndex = 0;
+    explainChange(link.dataset.book);
+  }
   setBookingStep(false);
   formStatus.textContent = available
     ? link.dataset.book + " selected. Choose the service you need."
-    : "This vehicle is unavailable for 3 or more bags over 20 kg each. We’ll recommend a larger vehicle.";
+    : tripStatus;
 });
 
+function validateTrip() {
+  updateDates();
+  const invalid = tripStep.querySelector("input:invalid, select:invalid");
+  if (!invalid) return true;
+  if (dialog.open) dialog.close();
+  if (tripStep.hidden) setBookingStep(false);
+  invalid.reportValidity();
+  return false;
+}
+for (const link of [whatsappLink, mailLink]) {
+  link.addEventListener("click", event => {
+    if (!validateTrip()) event.preventDefault();
+  });
+}
+const copyRequest = document.getElementById("copy-request");
+copyRequest.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(dialogContent.textContent);
+    copyRequest.textContent = "Copied. Paste into your message.";
+  } catch {
+    window.getSelection().selectAllChildren(dialogContent);
+    copyRequest.textContent = "Select Copy, then paste into your message.";
+  }
+});
 bookingForm.addEventListener("submit", event => {
   event.preventDefault();
+  if (!validateTrip() || !bookingForm.reportValidity()) return;
   if (contactStep.hidden) {
     setBookingStep(true);
     return;
   }
   const summary = bookingSummary();
   dialogContent.textContent = summary;
-  whatsappLink.href = buildWhatsApp(summary);
-  mailLink.href = buildMailto(summary);
+  const chat = buildWhatsApp(summary);
+  const mail = buildMailto(summary);
+  const long = Math.max(chat.length, mail.length) > 1900;
+  copyRequest.hidden = document.getElementById("long-message").hidden = !long;
+  copyRequest.textContent = "Copy request";
+  whatsappLink.href = long ? "https://wa.me/" + whatsappNumber : chat;
+  mailLink.href = long ? "mailto:" + emailAddress() : mail;
   if (typeof dialog.showModal === "function") {
     dialog.showModal();
     dialog.scrollTop = 0;
@@ -479,6 +598,58 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(
   slides[slideIndex].classList.add("is-active");
 }, 5200);
 
+// Reduce initial scrolling on phones without removing any inventory.
+const mobile = window.matchMedia("(max-width: 760px)");
+function disclosure(button, region, text, less) {
+  button.hidden = false;
+  function show(expanded, scroll = false) {
+    button.setAttribute("aria-expanded", String(expanded));
+    region.classList.toggle("condensed", !expanded);
+    button.textContent = expanded ? less : text;
+    if (scroll && !expanded) region.scrollIntoView({block: "start"});
+    if (scroll && expanded && region !== document.getElementById("about")) {
+      const first = region.querySelector(".tour-card:nth-child(4), .vehicle-card:nth-child(5), .reviews-grid figure:nth-child(3)");
+      if (first) {
+        first.tabIndex = -1;
+        first.focus({preventScroll:true});
+        first.scrollIntoView({block: "start"});
+      }
+    }
+  }
+  button.onclick = () => show(button.getAttribute("aria-expanded") !== "true", true);
+  show(false);
+}
+function setFleetExpansion(count, category) {
+  const button = document.querySelector('[data-more="fleet"]');
+  const section = document.getElementById("fleet");
+  if (count > 4 && category === "all") {
+    disclosure(button, section, "View all " + count + " vehicles", "Show fewer vehicles");
+  } else {
+    button.hidden = true;
+    section.classList.remove("condensed");
+  }
+}
+for (const id of ["reviews", "packages", "about"]) {
+  const button = document.querySelector('[data-more="' + id + '"]');
+  disclosure(button, document.getElementById(id), button.textContent,
+    id === "about" ? "Read less" : "Show fewer " + id);
+}
+function adaptServices() {
+  document.querySelectorAll(".service-card").forEach(card => {
+    const button = card.querySelector("button");
+    const content = card.querySelector(".service-content");
+    const expanded = !mobile.matches;
+    content.hidden = !expanded;
+    button.setAttribute("aria-expanded", String(expanded));
+    button.disabled = expanded;
+    button.onclick = () => {
+      content.hidden = !content.hidden;
+      button.setAttribute("aria-expanded", String(!content.hidden));
+    };
+  });
+}
+adaptServices();
+mobile.addEventListener("change", adaptServices);
 renderVehicles();
 
 // Both Skardu packages share the route but have separate vehicle enquiries.
@@ -541,8 +712,34 @@ function tourMessage() {
   ].filter(Boolean).join("\n");
 }
 
+function updateTourVehicles(reset = false) {
+  const size = Number(tourFields.group.value);
+  const fixed = activeTour.dataset.vehicle === "Honda BR-V";
+  const {eligible} = suitableCategories(size, false);
+  const options = fixed ? [] : ["Help me choose"];
+  if (size <= brvCapacity) options.push("Honda BR-V");
+  if (!fixed && allowPair(size)) options.push(twoSedans);
+  if (!fixed) options.push(...["Sedan", "SUV / 4×4", "Van or coaster"].filter(eligible));
+  const multiple = size > (fixed ? brvCapacity : maximumCapacity);
+  if (size >= 13 && !multiple) options.splice(1, options.length, "Coaster");
+  if (multiple) options.splice(0, options.length, groupRequest);
+  const previous = tourFields.transport.value;
+  tourFields.transport.replaceChildren(...options.map(car => new Option(car, car)));
+  if (!reset && options.includes(previous)) tourFields.transport.value = previous;
+  else if (reset && activeTour.dataset.vehicle !== "Private car" && options.includes("Honda BR-V")) {
+    tourFields.transport.value = "Honda BR-V";
+  }
+  const messages = [];
+  if (!reset && previous && previous !== tourFields.transport.value) {
+    messages.push("Vehicle choice changed to “" + tourFields.transport.value + "” for your group size.");
+  }
+  if (!fixed && allowPair(size)) messages.push("Two sedans are also available for groups of 5–9.");
+  if (multiple) messages.push("We’ll confirm a multi-vehicle arrangement for your group.");
+  else if (size) messages.push("We’ll confirm seating in the specific vehicle before booking.");
+  notice(document.getElementById("tour-guidance"), messages.join(" "));
+}
 function updateTourEmail() {
-  tourEmail.href = `mailto:${bookingEmail}?subject=Tour%20quote%20request&body=${encodeURIComponent(tourMessage())}`;
+  tourEmail.href = `mailto:${emailAddress()}?subject=Tour%20quote%20request&body=${encodeURIComponent(tourMessage())}`;
 }
 
 function setTourPanel(panel) {
@@ -560,7 +757,6 @@ function loadTour(card) {
   const transportOnly = route === "neelum";
   const hotels = ["Help me choose", "Standard Plus", "Deluxe"];
   if (route !== "naran3") hotels.splice(1, 0, "Standard");
-  const cars = ["Help me choose", "Honda BR-V", "Sedan", "SUV / 4×4", "Van or coaster"];
   const service = card.dataset.vehicle || "Honda BR-V";
   const included = [service + " with driver, fuel, tolls and parking."];
   if (transportOnly) {
@@ -585,10 +781,8 @@ function loadTour(card) {
     : card.dataset.vehicle === "Honda BR-V"
       ? "This trip includes a Honda BR-V. Choose a hotel or ask us to suggest one."
       : "Choose your preferred hotel and vehicle, or let us suggest options for your group.";
-  tourFields.departure.min = localDate();
-  const options = card.dataset.vehicle === "Honda BR-V" ? [service] : cars;
-  tourFields.transport.replaceChildren(...options.map(car => new Option(car, car)));
-  if (service === "Honda BR-V") tourFields.transport.value = service;
+  tourFields.departure.min = pakistanNow().date;
+  updateTourVehicles(true);
   tourFields.hotel.replaceChildren(...hotels.map(hotel => new Option(hotel, hotel)));
   tourFields.hotel.disabled = transportOnly;
   document.querySelector("#hotel-field").hidden = transportOnly;
@@ -607,8 +801,17 @@ tourDialog.addEventListener("click", event => {
   if (button) setTourPanel(button.dataset.panel);
 });
 tourDialog.querySelector(".dialog-close").addEventListener("click", () => tourDialog.close());
-tourQuote.addEventListener("input", updateTourEmail);
+tourQuote.addEventListener("input", event => {
+  if (event.target === tourFields.group) updateTourVehicles();
+  updateTourEmail();
+});
+tourEmail.addEventListener("click", event => {
+  tourFields.departure.min = pakistanNow().date;
+  if (!tourQuote.reportValidity()) event.preventDefault();
+});
 tourQuote.addEventListener("submit", event => {
   event.preventDefault();
+  tourFields.departure.min = pakistanNow().date;
+  if (!tourQuote.reportValidity()) return;
   window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(tourMessage())}`, "_blank", "noopener");
 });
