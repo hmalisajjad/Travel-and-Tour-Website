@@ -142,10 +142,12 @@ const slides = [...document.querySelectorAll(".hero-slide")];
 const whatsappNumber = "923329271420";
 // Reduce simple address harvesting while retaining the user's email app.
 function emailAddress() {
-  return ["alisajjad251992", ["gmail", "com"].join(".")].join("@");
+  return ["info", ["usmantour", "com"].join(".")].join("@");
 }
 document.querySelector("[data-email-contact]").addEventListener("click", event => {
-  event.currentTarget.href = "mailto:" + emailAddress();
+  const address = emailAddress();
+  event.currentTarget.href = "mailto:" + address;
+  event.currentTarget.querySelector("strong").textContent = address;
 });
 
 function formatCategory(category) {
