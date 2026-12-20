@@ -254,6 +254,10 @@ filterBar.addEventListener("click", (event) => {
 });
 
 // Only the active service and applicable fields participate in validation and the request.
+const agreement = document.getElementById("agreement-template");
+document.querySelectorAll("[data-agreement]").forEach(container => {
+  container.append(agreement.content.cloneNode(true));
+});
 const fields = bookingForm.elements;
 const tripStep = bookingForm.querySelector("[data-trip-step]");
 const contactStep = bookingForm.querySelector("[data-contact-step]");
@@ -457,6 +461,7 @@ function selectedServiceName() {
 const tripStatus = formStatus.textContent;
 
 function setBookingStep(contact) {
+  if (!contact) contactStep.querySelector('[type="checkbox"]').checked = false;
   tripStep.hidden = contact;
   contactStep.hidden = contactStep.disabled = !contact;
   bookingForm.querySelector("[data-step]").textContent = contact ? "Step 2 of 2" : "Step 1 of 2";
@@ -470,7 +475,7 @@ function setBookingStep(contact) {
 
 function bookingSummary() {
   const lines = [`Service: ${selectedServiceName()}`];
-  for (const control of bookingForm.querySelectorAll('input:not([type="radio"]), select, textarea')) {
+  for (const control of bookingForm.querySelectorAll('input:not([type="radio"], [type="checkbox"]), select, textarea')) {
     if (control.matches(":disabled")) continue;
     const value = control.tagName === "SELECT" ? control.selectedOptions[0].label : control.value.trim();
     if (!value) continue;
@@ -750,9 +755,6 @@ function updateTourVehicles(reset = false) {
   else if (size) messages.push("We’ll confirm seating in the specific vehicle before booking.");
   notice(document.getElementById("tour-guidance"), messages.join(" "));
 }
-function updateTourEmail() {
-  tourEmail.href = `mailto:${emailAddress()}?subject=Tour%20quote%20request&body=${encodeURIComponent(tourMessage())}`;
-}
 
 function setTourPanel(panel) {
   tourPlan.hidden = panel !== "plan";
@@ -798,13 +800,13 @@ function loadTour(card) {
   tourFields.hotel.replaceChildren(...hotels.map(hotel => new Option(hotel, hotel)));
   tourFields.hotel.disabled = transportOnly;
   document.querySelector("#hotel-field").hidden = transportOnly;
-  updateTourEmail();
 }
 
 document.querySelector(".tour-grid").addEventListener("click", event => {
   const button = event.target.closest("[data-panel]");
   if (!button) return;
   const card = button.closest(".tour-card");
+  tourQuote.querySelector('[type="checkbox"]').checked = false;
   if (activeTour !== card) loadTour(card);
   setTourPanel(button.dataset.panel);
 });
@@ -815,15 +817,15 @@ tourDialog.addEventListener("click", event => {
 tourDialog.querySelector(".dialog-close").addEventListener("click", () => tourDialog.close());
 tourQuote.addEventListener("input", event => {
   if (event.target === tourFields.group) updateTourVehicles();
-  updateTourEmail();
-});
-tourEmail.addEventListener("click", event => {
-  tourFields.departure.min = pakistanNow().date;
-  if (!tourQuote.reportValidity()) event.preventDefault();
 });
 tourQuote.addEventListener("submit", event => {
   event.preventDefault();
   tourFields.departure.min = pakistanNow().date;
   if (!tourQuote.reportValidity()) return;
-  window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(tourMessage())}`, "_blank", "noopener");
+  const message = encodeURIComponent(tourMessage());
+  if (event.submitter === tourEmail) {
+    window.location.href = `mailto:${emailAddress()}?subject=Tour%20quote%20request&body=${message}`;
+  } else {
+    window.open(`https://wa.me/${whatsappNumber}?text=${message}`, "_blank", "noopener");
+  }
 });

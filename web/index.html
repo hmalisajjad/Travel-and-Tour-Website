@@ -18,7 +18,7 @@
     <link rel="preload" as="image" href="images/logo-usman-tour-travel-192.png">
     <link rel="preload" as="image" href="images/corolla-x-web.webp">
     <link rel="preload" href="fonts/roboto-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="styles.css?v=terms-1">
+    <link rel="stylesheet" href="styles.css?v=terms-2">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -287,7 +287,7 @@
               <label>Additional instructions (optional)
                 <textarea name="notes" rows="2" maxlength="500" placeholder="Special requests, extra stops or luggage"></textarea>
               </label>
-              <p class="field-help contact-notice">We’ll use your details to respond to your enquiry. Please read the terms before booking. <a class="text-link" href="privacy.html" target="_blank" rel="noopener">Privacy &amp; booking terms</a></p>
+              <div class="agreement" data-agreement></div>
             </fieldset>
             <button class="btn btn-primary btn-full" type="submit" data-next disabled>Continue to contact details</button>
             <p class="form-note" data-form-status role="status">Allow at least two hours for pickup. All times are in Pakistan time.</p>
@@ -568,6 +568,53 @@
         <details><summary>What if my plans change?</summary><p>Contact us as soon as possible. See our <a class="text-link" href="privacy.html#changes">cancellation and refund terms</a> for vehicle rentals, tours and hotel bookings.</p></details>
       </section>
 
+      <section id="terms" aria-labelledby="terms-title">
+        <div class="section terms-layout">
+          <div class="terms-intro">
+            <p class="eyebrow">Before you book</p>
+            <h2 id="terms-title">Terms &amp; Conditions</h2>
+            <p>Review the policies for your rental or tour before confirming your booking.</p>
+            <a class="terms-link" href="privacy.html">Read the full terms <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="terms-list">
+            <details>
+              <summary>Payment and booking</summary>
+              <p>A quote request does not reserve a vehicle or hotel. We require 100% advance payment upon invoicing to confirm your booking, including hotel stays, transport and jeep rides.</p>
+            </details>
+            <details>
+              <summary>Vehicle rentals and driver hours</summary>
+              <p>All vehicles come with a driver. Hourly overtime applies after 12 hours of duty. For outstation trips from Islamabad or Rawalpindi, you arrange the driver’s accommodation.</p>
+              <a class="terms-link" href="privacy.html#rental">Rental and monthly hire terms</a>
+            </details>
+            <details>
+              <summary>Tour packages and inclusions</summary>
+              <p>Check your itinerary for included meals, hotel stays and jeep rides. Personal expenses, tickets and activities outside the plan cost extra. Room heating is extra in standard packages. Route or schedule changes can affect the total.</p>
+            </details>
+            <details id="refunds">
+              <summary>Cancellations and refunds</summary>
+              <p><strong>Vehicle rentals.</strong> All cancellations are charged per day at the rate on your invoice.</p>
+              <p><strong>Tours.</strong> With at least 24 hours’ notice, refunds depend on your booking and hotel policies. With less than 24 hours’ notice, tours are generally non-refundable. Management may approve a full or partial refund in exceptional circumstances, depending on your situation and the costs we can recover.</p>
+              <p>No-shows receive no refund. Eligible refunds for the hotel portion of a Skardu tour are issued as vouchers only.</p>
+              <a class="terms-link" href="privacy.html#changes">Full cancellation and refund policy</a>
+            </details>
+            <details>
+              <summary>Vehicle damage and customer responsibilities</summary>
+              <p>You are responsible for repair costs, applicable depreciation and workshop days only if you or your group cause the damage. All travellers must follow the rules for conduct and safe vehicle use.</p>
+              <a class="terms-link" href="privacy.html#care">Vehicle care and damage assessment</a>
+            </details>
+            <details>
+              <summary>Weather and road closures</summary>
+              <p>Weather, landslides and blocked roads can delay, reroute or cancel trips. You cover any additional accommodation and transport costs caused by these events.</p>
+            </details>
+            <details>
+              <summary>Health, safety and liability</summary>
+              <p>You are responsible for your health, safety and belongings. If altitude could affect a medical condition, consult your doctor before travelling.</p>
+              <a class="terms-link" href="privacy.html#tours">Tour safety and liability terms</a>
+            </details>
+          </div>
+        </div>
+      </section>
+
       <section class="section contact-section" id="contact" data-reveal>
         <div>
           <p class="eyebrow">Contact</p>
@@ -602,7 +649,8 @@
     <footer class="site-footer">
       <img src="images/logo-usman-tour-travel-192.png" alt="Usman Tour and Travels logo" width="64" height="64" loading="lazy" decoding="async">
       <p>Copyright <span data-year></span> Usman Tour and Travels. All rights reserved.</p>
-      <a class="footer-social" href="privacy.html">Privacy &amp; booking terms</a>
+      <a class="footer-social" href="#terms">Terms &amp; Conditions</a>
+      <a class="footer-social" href="privacy.html#privacy">Privacy Policy</a>
       <a class="footer-social" href="https://www.facebook.com/Usmantourstravel" target="_blank" rel="noopener">Facebook</a>
     </footer>
 
@@ -663,15 +711,27 @@
         <p class="field-help" id="tour-guidance" role="status" hidden></p>
         <label>Vehicle preference<select name="transport"></select></label>
         <label id="hotel-field">Hotel preference<select name="hotel"></select></label>
-        <p class="terms-note">All fields are optional. Review your message before sending. <a class="terms-link" href="privacy.html#tours" target="_blank" rel="noopener">Tour terms and cancellations</a></p>
+        <div class="agreement" data-agreement></div>
         <button class="btn btn-primary btn-full" type="submit">Get a quote on WhatsApp</button>
         <div class="quote-links">
           <button type="button" class="view-plan" data-panel="plan">View itinerary</button>
           <a class="text-link" href="tel:+923329271420">Call us</a>
-          <a class="text-link" id="tour-email">Email us</a>
+          <button type="submit" class="view-plan" id="tour-email">Email us</button>
         </div>
       </form>
     </dialog>
+
+    <template id="agreement-template">
+      <ul class="agreement-highlights">
+        <li>100% advance payment is due upon invoicing.</li>
+        <li>Driver overtime applies after 12 hours.</li>
+        <li>Tour cancellations less than 24 hours before departure are generally non-refundable. Exceptions depend on your circumstances and management approval.</li>
+      </ul>
+      <label class="agreement-check">
+        <input type="checkbox" required autocomplete="off">
+        <span>I have read and agree to the <a class="text-link" href="privacy.html" target="_blank" rel="noopener">Terms &amp; Conditions</a> and <a class="text-link" href="privacy.html#privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span>
+      </label>
+    </template>
 
     <template id="vehicle-template">
       <article class="vehicle-card" data-reveal>
@@ -687,6 +747,6 @@
         <div class="vehicle-actions"><a class="btn btn-primary" href="#booking" data-book>Book this vehicle</a></div>
       </article>
     </template>
-    <script src="app.js?v=terms-1"></script>
+    <script src="app.js?v=terms-2"></script>
   </body>
 </html>

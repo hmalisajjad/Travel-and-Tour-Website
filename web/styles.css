@@ -1536,8 +1536,7 @@ body:has(dialog[open]) { overflow: hidden; }
   background: #fff4d6;
   border-radius: var(--radius);
 }
-.contact-notice { grid-column: 1 / -1; }
-.contact-notice .text-link, #urgent-trip .text-link { display: inline-flex; align-items: center; min-height: 44px; }
+#urgent-trip .text-link { display: inline-flex; align-items: center; min-height: 44px; }
 .booking-card:has([data-service="corporate"]:enabled) label:has([name="businessPassengers"]) { grid-column: 1 / -1; }
 @media (min-width: 981px) {
   .booking-card:has([data-service="corporate"]:enabled) label:has([name="businessPassengers"]) { grid-column: auto; }
@@ -1646,3 +1645,80 @@ body:has(dialog[open]) { overflow: hidden; }
 .booking-dialog .terms-note { margin: 12px 0; padding: 10px 14px; border-radius: var(--radius); color: var(--ink); background: var(--soft); font-size: .94rem; }
 .booking-dialog .terms-note a { display: flex; width: fit-content; }
 #driver-hours-note { grid-column: 1 / -1; }
+
+/* Booking policies and required acknowledgement */
+#terms { background: var(--navy); color: white; scroll-margin-top: 104px; }
+.terms-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+  padding-block: 64px;
+}
+.terms-intro h2 { font-size: clamp(2rem, 3.2vw, 2.85rem); line-height: 1.12; letter-spacing: -.035em; }
+.terms-intro p:not(.eyebrow), .terms-list p { color: #d7e5ed; }
+.terms-intro p:not(.eyebrow) { max-width: 40ch; margin-bottom: 6px; }
+#terms .terms-link { color: var(--brand); gap: 10px; }
+.terms-list details { border-bottom: 1px solid #ffffff3d; scroll-margin-top: 108px; }
+.terms-list details:first-child { border-top: 1px solid #ffffff3d; }
+.terms-list summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding-block: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  list-style: none;
+  cursor: pointer;
+}
+.terms-list summary::-webkit-details-marker { display: none; }
+.terms-list summary::after { content: "+"; color: var(--brand); font-size: 1.45rem; line-height: 1; font-weight: 400; }
+.terms-list details[open] summary::after { content: "−"; }
+.terms-list summary:hover, .terms-list details[open] summary { color: var(--brand); }
+.terms-list p { margin: 0 0 12px; }
+.terms-list .terms-link { margin-bottom: 10px; }
+#terms :focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+.agreement { grid-column: 1 / -1; }
+.agreement-highlights {
+  margin: 0 0 6px;
+  padding: 12px 16px 12px 32px;
+  color: #304954;
+  background: #edf5f5;
+  border-radius: var(--radius);
+  font-size: .925rem;
+  line-height: 1.45;
+}
+.agreement-highlights li + li { margin-top: 5px; }
+.agreement-highlights li::marker { color: var(--teal); }
+.agreement .agreement-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  min-height: 48px;
+  margin: 0;
+  padding-block: 6px;
+  font-size: .96rem;
+}
+.agreement .agreement-check input {
+  flex: none;
+  width: 21px;
+  height: 21px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--teal);
+}
+.agreement .text-link { font-weight: 600; }
+#tour-quote .agreement { margin-bottom: 12px; }
+#tour-email { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 760px) {
+  #terms { scroll-margin-top: 90px; }
+  .terms-layout { grid-template-columns: 1fr; gap: 18px; padding-block: 38px; }
+  .agreement .agreement-check { align-items: flex-start; }
+  .agreement .agreement-check input { margin-top: 2px; }
+  .site-footer { gap: 12px; }
+  .site-footer .footer-social { font-size: .9rem; padding-inline: 10px; }
+}
